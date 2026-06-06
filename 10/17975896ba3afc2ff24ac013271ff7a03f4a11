@@ -1,0 +1,260 @@
+apps/web/src/components/ui/dropdown-menu.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-257
+apps/web/src/components/ui/field.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-248
+apps/web/src/components/ui/toggle-group.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-83
+apps/api/src/services/User/UserService.ts
+  s_a64fd4f822f9bd::t_a185b39b20f7b7 7
+apps/web/src/App.tsx
+  s_a64fd4f822f9bd::t_624d516b9cfee5 5,7,9,18-19
+  s_a64fd4f822f9bd::t_8718a30d053486 1-4,6,8,10-17
+.gitignore
+  h_a9e13ec10ed6a5 1-12
+apps/web/src/components/ui/progress.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-31
+apps/web/src/components/ui/accordion.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-64
+apps/api/package.json
+  s_a64fd4f822f9bd::t_f9b9e717ccf686 18
+  s_a64fd4f822f9bd::t_eeb053e0c67160 26
+  s_2f1094aa447383::t_46c71b03e5280e 12-13
+apps/api/src/services/GitHub/GitHubService.ts
+  s_a64fd4f822f9bd::t_8b535a6623761b 7
+apps/web/.gitignore
+  s_a64fd4f822f9bd::t_624d516b9cfee5 1-24
+apps/api/src/services/Token/TokenService.ts
+  s_a64fd4f822f9bd::t_422bee1feef180 7
+apps/web/src/main.tsx
+  s_a64fd4f822f9bd::t_624d516b9cfee5 5,7-10
+  s_a64fd4f822f9bd::t_a233990b88e931 1-4,6
+apps/web/tsconfig.json
+  s_a64fd4f822f9bd::t_624d516b9cfee5 1-7
+apps/web/tsconfig.app.json
+  h_a9e13ec10ed6a5 22
+  s_a64fd4f822f9bd::t_c3a85e72d4ffe0 4-6,15-16,19-21,23
+  s_a64fd4f822f9bd::t_624d516b9cfee5 1-3,7-14,17-18,24-26
+apps/web/src/components/ui/command.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-184
+apps/api/src/main.ts
+  s_a64fd4f822f9bd::t_e8e56340e47850 2,6-9
+  h_a9e13ec10ed6a5 3-4
+apps/api/src/db/schema/index.ts
+  h_a9e13ec10ed6a5 1
+apps/web/src/components/ui/drawer.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-133
+apps/web/src/components/ui/form.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-165
+apps/web/src/components/ui/hover-card.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-42
+apps/web/src/components/ui/item.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-193
+apps/web/src/components/ui/navigation-menu.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-168
+apps/web/src/components/ui/table.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-116
+README.md
+  s_a64fd4f822f9bd::t_c22ab42cbd88c1 1-65
+apps/web/src/components/ui/empty.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-104
+apps/web/src/components/ui/separator.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-26
+apps/web/src/components/ui/textarea.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-18
+apps/web/public/favicon.svg
+  s_a64fd4f822f9bd::t_624d516b9cfee5 1
+apps/web/src/components/ui/skeleton.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-13
+apps/api/src/services/Synthesizer/SynthesizerService.ts
+  s_a64fd4f822f9bd::t_36e9ab7b28f420 7
+apps/web/src/assets/vite.svg
+  s_a64fd4f822f9bd::t_624d516b9cfee5 1
+apps/web/src/components/ui/pagination.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-127
+apps/web/src/components/ui/tabs.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-89
+docker-compose.yml
+  h_a9e13ec10ed6a5 1-29
+apps/web/src/components/ui/alert.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-66
+apps/web/src/components/ui/direction.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-22
+apps/web/src/components/ui/input-group.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-168
+apps/web/src/components/ui/alert-dialog.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-196
+apps/web/src/components/ui/select.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-190
+apps/web/src/components/ui/slider.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-61
+apps/web/vite.config.ts
+  s_a64fd4f822f9bd::t_624d516b9cfee5 5-6,23
+  s_0039e96f61bf5e::t_4964cf1d6b44b7 10
+  s_a64fd4f822f9bd::t_d8de5002ce4608 1-4,7-9,11-22
+apps/web/src/routes/NarrativePage.tsx
+  s_a64fd4f822f9bd::t_e528474f727b8d 1-22
+apps/api/drizzle/20260606205753_violet_overlord/snapshot.json
+  s_a64fd4f822f9bd::t_e53ef56c8fb6b6 1-66
+apps/web/src/components/ui/input-otp.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-77
+package.json
+  h_a9e13ec10ed6a5 1-25
+apps/web/src/components/ui/popover.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-87
+apps/api/src/services/Auth/AuthService.ts
+  s_a64fd4f822f9bd::t_368a8fd66bcae5 7
+apps/web/src/components/ui/radio-group.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-43
+apps/web/src/components/ui/resizable.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-53
+apps/web/src/components/ui/calendar.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-218
+apps/web/src/components/ui/menubar.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-276
+apps/web/package.json
+  ai_agent 16-17,22-25,27-28,30,32-33,35-39
+  s_a64fd4f822f9bd::t_985919fcafff42 2,9-13,18-21,26,31,34,42,47-50
+  s_a64fd4f822f9bd::t_624d516b9cfee5 1,3-8,14-15,29,40-41,43-46,51-52
+apps/web/src/components/ui/toggle.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-47
+apps/web/src/components/ui/button.tsx
+  s_a64fd4f822f9bd::t_6b147cf61b2b68 2,5-7,9-12,22-23,32-37,39-40,52,62
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1,3-4,8,13-21,24-31,38,41-51,53-61,63-64
+apps/api/src/services/Session/SessionService.ts
+  s_a64fd4f822f9bd::t_8f6877e7df9b4e 7
+apps/web/src/components/ui/dialog.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-156
+apps/api/src/db/DrizzleLive.ts
+  s_a64fd4f822f9bd::t_1dde6b2c0fefa3 5-21
+apps/web/tsconfig.node.json
+  s_a64fd4f822f9bd::t_624d516b9cfee5 1-24
+apps/api/src/db/relations.ts
+  h_a9e13ec10ed6a5 1-4
+apps/web/src/components/ui/scroll-area.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-56
+apps/web/src/components/ui/sheet.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-143
+apps/web/src/components/ui/chart.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-372
+apps/api/src/services/Narrative/NarrativeService.ts
+  s_a64fd4f822f9bd::t_03720b23e9c9a4 7
+apps/web/src/components/ui/label.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-22
+apps/web/tailwind.css
+  s_a64fd4f822f9bd::t_3dcf1f43d9b9b8 1-2,5-31,65
+  ai_agent 3-4,32-64
+apps/api/drizzle/20260606205753_violet_overlord/migration.sql
+  s_a64fd4f822f9bd::t_e53ef56c8fb6b6 1-5
+apps/web/src/components/ui/sonner.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-40
+apps/api/src/AppLive.ts
+  s_a64fd4f822f9bd::t_c66b343df112dd 2,38-42
+  h_a9e13ec10ed6a5 6-19
+apps/api/src/api/Api.ts
+  h_a9e13ec10ed6a5 1-4
+apps/web/src/components/ui/kbd.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-28
+apps/web/src/components/ui/avatar.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-107
+apps/web/src/components/ui/carousel.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-241
+apps/web/src/components/ui/sidebar.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-724
+apps/web/index.html
+  s_a64fd4f822f9bd::t_4a13b40ef67f2a 7
+  s_a64fd4f822f9bd::t_624d516b9cfee5 1-6,8-13
+apps/web/src/components/ui/badge.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-48
+apps/web/src/assets/react.svg
+  s_a64fd4f822f9bd::t_624d516b9cfee5 1
+apps/web/src/components/ui/card.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-2,4-39,41,44-45,51-61,64-71,74-81,84-91
+  s_a64fd4f822f9bd::t_b1c5fa5b4997d7 3,40,42-43,46-50,62-63,72-73,82-83,92
+apps/web/src/components/ui/switch.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-33
+apps/web/src/components/ui/aspect-ratio.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-11
+apps/web/src/components/ui/input.tsx
+  s_a64fd4f822f9bd::t_e1adffc0c3c3df 3-4,6-8,10,15-19
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-2,5,9,11-14,20-21
+apps/web/src/components/ui/tooltip.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-55
+apps/web/src/lib/utils.ts
+  s_a64fd4f822f9bd::t_30d23fe56259b4 1-6
+apps/web/src/components/ui/button-group.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-83
+apps/web/src/components/ui/checkbox.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-32
+apps/web/src/components/ui/spinner.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-16
+apps/web/src/components/ui/native-select.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-62
+apps/web/public/icons.svg
+  s_a64fd4f822f9bd::t_624d516b9cfee5 1-24
+apps/web/src/components/ui/breadcrumb.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-109
+apps/api/src/services/Chunker/ChunkerService.ts
+  s_a64fd4f822f9bd::t_0e486fd9c163fc 7
+apps/api/src/services/Cache/CacheService.ts
+  s_a64fd4f822f9bd::t_6dd9ff212ac257 7
+apps/web/src/routes/LandingPage.tsx
+  s_a64fd4f822f9bd::t_63b361fa5a8724 1-69
+apps/web/src/components/ui/collapsible.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-31
+apps/api/src/db/DrizzleLive.test.ts
+  h_a9e13ec10ed6a5 4
+  s_a64fd4f822f9bd::t_d37077b5b68513 3,22
+  s_a64fd4f822f9bd::t_10db07f6bc34d3 9-14,23-29
+apps/web/components.json
+  s_a64fd4f822f9bd::t_695a463afc4873 1-12,17-19
+  s_0039e96f61bf5e::t_680f5a0c326f2e 13-16
+apps/api/src/api/health/HealthApiLive.ts
+  h_a9e13ec10ed6a5 4-5,14,18
+  s_a64fd4f822f9bd::t_d7fe35cd3d65c1 8-9,11-13,16-17
+  s_0039e96f61bf5e::t_3d3d7a77e2765f 6,10,15
+apps/api/src/services/JobQueue/JobQueueService.ts
+  s_a64fd4f822f9bd::t_61bf58635d94c6 7
+apps/web/src/components/ui/combobox.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-310
+apps/api/src/services/Git/GitService.ts
+  s_a64fd4f822f9bd::t_2ac907718268cb 7
+apps/web/src/components/ui/context-menu.tsx
+  s_0039e96f61bf5e::t_dd4e0bcd8ccd25 1-252
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "1017975896ba3afc2ff24ac013271ff7a03f4a11",
+  "prompts": {},
+  "humans": {
+    "h_a9e13ec10ed6a5": {
+      "author": "Parshva <shahparshva72@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_0039e96f61bf5e": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "981d0eed-1693-4b3b-a7a5-0403fb6e20d2",
+        "model": "default"
+      },
+      "human_author": "Parshva <shahparshva72@gmail.com>"
+    },
+    "s_2f1094aa447383": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "aee49346-4c63-4b80-9c8c-292788e69058",
+        "model": "default"
+      },
+      "human_author": "Parshva <shahparshva72@gmail.com>"
+    },
+    "s_a64fd4f822f9bd": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "f80b2893-2bfd-4bec-93d4-34b31b716d00",
+        "model": "default"
+      },
+      "human_author": "Parshva <shahparshva72@gmail.com>"
+    }
+  }
+}
