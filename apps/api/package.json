@@ -1,0 +1,31 @@
+{
+  "name": "@git-blame-narrator/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/main.ts",
+    "start": "tsx --env-file=../../.env src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src",
+    "format": "oxfmt src",
+    "test": "vitest run",
+    "db:generate": "node --env-file=../../.env ./node_modules/drizzle-kit/bin.cjs generate",
+    "db:migrate": "node --env-file=../../.env ./node_modules/drizzle-kit/bin.cjs migrate"
+  },
+  "dependencies": {
+    "@effect/platform-node": "beta",
+    "@effect/sql-pg": "beta",
+    "drizzle-orm": "1.0.0-rc.3",
+    "effect": "beta",
+    "pg": "^8.21.0"
+  },
+  "devDependencies": {
+    "@effect/vitest": "beta",
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.11.0",
+    "drizzle-kit": "1.0.0-rc.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.0"
+  }
+}

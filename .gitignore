@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.repos/effect
+.env
+.env.local
+*.log
+.DS_Store
+coverage/
+.turbo/
+.agents/
+.cursor/
+scripts/

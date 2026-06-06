@@ -1,0 +1,25 @@
+{
+  "name": "git-blame-narrator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @git-blame-narrator/api --filter @git-blame-narrator/web dev",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @git-blame-narrator/api db:generate",
+    "db:migrate": "pnpm --filter @git-blame-narrator/api db:migrate",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "format": "pnpm -r format",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.16.0",
+    "oxlint": "^1.16.0",
+    "typescript": "^5.8.3"
+  },
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,17 @@
+import { Schema } from "effect"
+
+export class DatabaseError extends Schema.TaggedErrorClass<DatabaseError>()("DatabaseError", {
+  message: Schema.String,
+}) {}
+
+export class NotFoundError extends Schema.TaggedErrorClass<NotFoundError>()("NotFoundError", {
+  resource: Schema.String,
+  id: Schema.String,
+}) {}
+
+export class UnauthorizedError extends Schema.TaggedErrorClass<UnauthorizedError>()(
+  "UnauthorizedError",
+  {
+    message: Schema.String,
+  },
+) {}
