@@ -1,12 +1,12 @@
-import { GitBranch } from "lucide-react"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
+import { GitBranch } from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 
 export function LandingPage() {
-  const [repoUrl, setRepoUrl] = useState("")
-  const [filePath, setFilePath] = useState("")
+  const [repoUrl, setRepoUrl] = useState("");
+  const [filePath, setFilePath] = useState("");
 
   return (
     <div className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
@@ -33,7 +33,7 @@ export function LandingPage() {
           <form
             className="space-y-4"
             onSubmit={(event) => {
-              event.preventDefault()
+              event.preventDefault();
             }}
           >
             <div className="space-y-2">
@@ -65,5 +65,5 @@ export function LandingPage() {
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

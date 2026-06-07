@@ -1,4 +1,15 @@
-import { HttpApi } from "effect/unstable/httpapi"
-import { HealthApi } from "./health/HealthApi"
+import { HttpApi, OpenApi } from "effect/unstable/httpapi";
+import { AuthApi, MeApi } from "./auth/AuthApi";
+import { HealthApi } from "./health/HealthApi";
 
-export class Api extends HttpApi.make("git-blame-narrator-api").add(HealthApi) {}
+export class Api extends HttpApi.make("git-blame-narrator-api")
+  .annotateMerge(
+    OpenApi.annotations({
+      title: "Git Blame Narrator API",
+      version: "0.1.0",
+      description: "Git blame narrative generation API with GitHub OAuth authentication.",
+    }),
+  )
+  .add(HealthApi)
+  .add(AuthApi)
+  .add(MeApi) {}

@@ -1,9 +1,9 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { BrowserRouter, Route, Routes } from "react-router"
-import { LandingPage } from "@/routes/LandingPage"
-import { NarrativePage } from "@/routes/NarrativePage"
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Route, Routes } from "react-router";
+import { LandingPage } from "@/routes/LandingPage";
+import { NarrativePage } from "@/routes/NarrativePage";
 
-const queryClient = new QueryClient()
+const queryClient = new QueryClient();
 
 export function App() {
   return (
@@ -15,5 +15,5 @@ export function App() {
         </Routes>
       </BrowserRouter>
     </QueryClientProvider>
-  )
+  );
 }

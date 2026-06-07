@@ -1,7 +1,7 @@
-import { Context, Effect, Layer } from "effect"
+import { Context, Effect, Layer } from "effect";
 
 export class NarrativeService extends Context.Service<NarrativeService>()("NarrativeService", {
   make: Effect.succeed({}),
 }) {}
 
-export const NarrativeLive = Layer.effect(NarrativeService, NarrativeService.make)
+export const NarrativeLive = Layer.effect(NarrativeService, NarrativeService.make);
