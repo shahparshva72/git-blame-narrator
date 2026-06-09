@@ -1,11 +1,11 @@
-import { useParams } from "react-router";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useParams } from "react-router"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 
 export function NarrativePage() {
-  const { id } = useParams();
+  const { id } = useParams()
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center px-6 py-16">
+    <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-3xl flex-col justify-center px-6 py-16">
       <Card>
         <CardHeader>
           <CardTitle>Narrative</CardTitle>
@@ -18,5 +18,5 @@ export function NarrativePage() {
         </CardContent>
       </Card>
     </div>
-  );
+  )
 }
