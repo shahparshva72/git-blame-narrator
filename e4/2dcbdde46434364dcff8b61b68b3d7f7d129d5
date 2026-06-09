@@ -1,0 +1,54 @@
+apps/web/src/lib/api.ts
+  s_277e4fbbedfd71::t_e530f50d086396 1-38
+.env.example
+  s_277e4fbbedfd71::t_8e51f11976b3be 5-6
+apps/web/src/App.tsx
+  s_277e4fbbedfd71::t_1ac71428f18bfd 1-7,9-15,21-28,31
+apps/web/src/lib/auth.ts
+  s_277e4fbbedfd71::t_6eda6677794256 1-35
+apps/web/src/components/auth/AuthErrorHandler.tsx
+  s_277e4fbbedfd71::t_8e481e4de690fb 1-30
+apps/web/src/components/layout/AppLayout.tsx
+  s_277e4fbbedfd71::t_6a8f2a01ca6089 1-17
+apps/web/src/routes/LandingPage.tsx
+  s_277e4fbbedfd71::t_90ff095f725c00 1-23,26-30,33,50-51,58-63,74-77,91-110,115-120,124
+apps/web/src/components/auth/UserMenu.tsx
+  s_277e4fbbedfd71::t_1df763a8107083 1-76
+apps/web/vite.config.ts
+  s_277e4fbbedfd71::t_37b4acbe5e90a1 16-23
+apps/web/src/hooks/use-auth.ts
+  s_277e4fbbedfd71::t_b2f3936c6eb492 13
+  s_277e4fbbedfd71::t_c496fc3603f18c 1,3-12,14-47
+  s_277e4fbbedfd71::t_ab7021a6203058 2
+apps/web/src/routes/NarrativePage.tsx
+  s_277e4fbbedfd71::t_89e1f10ed9a1cd 1-2,5,8,21
+apps/web/src/routes/SettingsPage.tsx
+  s_277e4fbbedfd71::t_0ae74d05b7f420 1-167
+apps/web/src/components/auth/GitHubSignInButton.tsx
+  s_277e4fbbedfd71::t_d87c233e30fc5a 1-37
+apps/web/src/components/layout/AppHeader.tsx
+  s_277e4fbbedfd71::t_ac019ec9b4485e 1-19
+apps/web/src/components/auth/AuthControls.tsx
+  s_277e4fbbedfd71::t_a4bfeccc9f60d9 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "e42dcbdde46434364dcff8b61b68b3d7f7d129d5",
+  "prompts": {},
+  "humans": {
+    "h_a9e13ec10ed6a5": {
+      "author": "Parshva <shahparshva72@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_277e4fbbedfd71": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "038748ae-877c-44f9-93b4-cb2286f23702",
+        "model": "default"
+      },
+      "human_author": "Parshva <shahparshva72@gmail.com>"
+    }
+  }
+}
