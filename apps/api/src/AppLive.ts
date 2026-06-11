@@ -6,8 +6,10 @@ import { createServer } from "node:http";
 import { Api } from "./api/Api";
 import { AuthApiLive, MeApiLive } from "./api/auth/AuthApiLive";
 import { HealthApiLive } from "./api/health/HealthApiLive";
+import { NarrativeApiLive } from "./api/narrative/NarrativeApiLive";
 import { DrizzleLive } from "./db/DrizzleLive";
 import { AuthLive } from "./services/Auth/AuthService";
+import { SessionLive } from "./services/Session/SessionService";
 import { CacheLive } from "./services/Cache/CacheService";
 import { ChunkerLive } from "./services/Chunker/ChunkerService";
 import { GitLive } from "./services/Git/GitService";
@@ -17,13 +19,14 @@ import { SynthesizerLive } from "./services/Synthesizer/SynthesizerService";
 
 const ApiRoutes = Layer.mergeAll(
   HttpApiBuilder.layer(Api, { openapiPath: "/openapi.json" }).pipe(
-    Layer.provide(Layer.mergeAll(HealthApiLive, AuthApiLive, MeApiLive)),
+    Layer.provide(Layer.mergeAll(HealthApiLive, AuthApiLive, MeApiLive, NarrativeApiLive)),
   ),
   HttpApiSwagger.layer(Api, { path: "/docs" }),
 );
 
 const ServiceLayers = Layer.mergeAll(
   AuthLive,
+  SessionLive,
   NarrativeLive,
   SynthesizerLive,
   ChunkerLive,

@@ -13,5 +13,14 @@ export class UnauthorizedError extends Schema.TaggedErrorClass<UnauthorizedError
   "UnauthorizedError",
   {
     message: Schema.String,
+    action: Schema.optional(Schema.String),
+  },
+) {}
+
+export class RepoAccessDeniedError extends Schema.TaggedErrorClass<RepoAccessDeniedError>()(
+  "RepoAccessDeniedError",
+  {
+    repo: Schema.String,
+    message: Schema.String,
   },
 ) {}

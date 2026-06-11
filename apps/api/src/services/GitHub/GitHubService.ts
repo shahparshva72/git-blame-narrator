@@ -26,6 +26,13 @@ type GitHubEmail = {
   visibility: string | null;
 };
 
+export type GitHubRepo = {
+  full_name: string;
+  private: boolean;
+  default_branch: string;
+  html_url: string;
+};
+
 const readJson = <A>(response: HttpClientResponse) =>
   Effect.map(response.json, (body) => body as A);
 
@@ -34,6 +41,35 @@ export class GitHubService extends Context.Service<GitHubService>()("GitHubServi
     const client = yield* HttpClient;
     const clientId = yield* AppConfig.githubClientId;
     const clientSecret = yield* AppConfig.githubClientSecret;
+
+    const getRepo = (slug: string, accessToken?: string) =>
+      Effect.gen(function* () {
+        const headers: Record<string, string> = {
+          Accept: "application/vnd.github+json",
+          "User-Agent": "git-blame-narrator",
+        };
+
+        if (accessToken) {
+          headers.Authorization = `Bearer ${accessToken}`;
+        }
+
+        const request = HttpClientRequest.get(`https://api.github.com/repos/${slug}`).pipe(
+          HttpClientRequest.setHeaders(headers),
+        );
+
+        const response = yield* client.execute(request);
+        if (response.status === 404) {
+          return undefined;
+        }
+
+        if (response.status !== 200) {
+          return yield* Effect.fail(
+            new OAuthError({ message: `Failed to fetch repository metadata (${response.status})` }),
+          );
+        }
+
+        return yield* readJson<GitHubRepo>(response);
+      });
 
     return {
       buildAuthorizeUrl: (input: { redirectUri: string; state: string; scopes: string }) => {
@@ -73,6 +109,40 @@ export class GitHubService extends Context.Service<GitHubService>()("GitHubServi
             return yield* Effect.fail(
               new OAuthError({
                 message: body.error ?? "GitHub token exchange returned no access token",
+              }),
+            );
+          }
+
+          return body;
+        }),
+
+      refreshAccessToken: (refreshToken: string) =>
+        Effect.gen(function* () {
+          const request = yield* HttpClientRequest.post(
+            "https://github.com/login/oauth/access_token",
+          ).pipe(
+            HttpClientRequest.setHeaders({
+              Accept: "application/json",
+              "Content-Type": "application/json",
+            }),
+            HttpClientRequest.bodyJson({
+              client_id: clientId,
+              client_secret: Redacted.value(clientSecret),
+              grant_type: "refresh_token",
+              refresh_token: refreshToken,
+            }),
+          );
+
+          const response = yield* client.execute(request);
+          if (response.status !== 200) {
+            return yield* Effect.fail(new OAuthError({ message: "GitHub token refresh failed" }));
+          }
+
+          const body = yield* readJson<GitHubOAuthTokenResponse>(response);
+          if (body.error || !body.access_token) {
+            return yield* Effect.fail(
+              new OAuthError({
+                message: body.error ?? "GitHub token refresh returned no access token",
               }),
             );
           }
@@ -134,6 +204,9 @@ export class GitHubService extends Context.Service<GitHubService>()("GitHubServi
             return yield* Effect.fail(new OAuthError({ message: "Failed to revoke GitHub token" }));
           }
         }),
+
+      getRepo,
+      checkRepoAccess: getRepo,
     };
   }),
 }) {}

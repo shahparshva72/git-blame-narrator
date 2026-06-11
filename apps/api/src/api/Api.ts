@@ -1,6 +1,7 @@
 import { HttpApi, OpenApi } from "effect/unstable/httpapi";
 import { AuthApi, MeApi } from "./auth/AuthApi";
 import { HealthApi } from "./health/HealthApi";
+import { NarrativeApi } from "./narrative/NarrativeApi";
 
 export class Api extends HttpApi.make("git-blame-narrator-api")
   .annotateMerge(
@@ -12,4 +13,5 @@ export class Api extends HttpApi.make("git-blame-narrator-api")
   )
   .add(HealthApi)
   .add(AuthApi)
-  .add(MeApi) {}
+  .add(MeApi)
+  .add(NarrativeApi) {}
