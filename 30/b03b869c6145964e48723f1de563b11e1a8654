@@ -1,0 +1,170 @@
+apps/api/src/services/Chunker/ChunkerService.ts
+  s_40f75a9126d39c::t_384ce6908f3cbf 2-110,113-115
+apps/api/src/services/Git/gitErrors.ts
+  s_40f75a9126d39c::t_02d9db0d9bd820 1-25
+apps/api/src/services/Chunker/chunkTypes.ts
+  s_40f75a9126d39c::t_8ffb864781ff11 1-11
+apps/web/src/components/narrative/Timeline.tsx
+  s_40f75a9126d39c::t_da8a57fee88d78 24
+  s_40f75a9126d39c::t_daae5b71a59bda 1-6,8-9,11-23,25-32
+  s_40f75a9126d39c::t_8b62f5da66da2b 7,10
+apps/api/src/services/Git/GitService.ts
+  s_40f75a9126d39c::t_d18766b77a58a0 126-147,152
+  s_40f75a9126d39c::t_2eaaa41479bf25 1-4,6-22,25-56,58-71,83-125,148-151,153-154,157-161
+  s_40f75a9126d39c::t_4546f870d19268 57
+  s_40f75a9126d39c::t_398321297fb227 72-81
+  s_40f75a9126d39c::t_fd177fdc7e00b8 82
+apps/web/src/components/narrative/TimelineSegment.tsx
+  s_40f75a9126d39c::t_cb2fb27b77792e 13,18-24
+  s_40f75a9126d39c::t_e1864c8f43507f 1-12,14-17,25-76,81-85
+  s_40f75a9126d39c::t_aa48a2a2551c3a 77-79
+  s_40f75a9126d39c::t_c1bdccf1b63490 80
+apps/api/src/db/relations.ts
+  s_40f75a9126d39c::t_7fd37045143597 9-10,21-47
+apps/api/src/services/Git/gitTypes.ts
+  s_40f75a9126d39c::t_7fffdb1a80b47f 1-25
+apps/api/src/db/schema/index.ts
+  s_40f75a9126d39c::t_ffdb8459712b30 3
+apps/api/src/errors/index.ts
+  s_40f75a9126d39c::t_cc54632af14809 16-24
+apps/api/src/AppLive.ts
+  s_40f75a9126d39c::t_1ea1f8deaf88cf 12
+  s_40f75a9126d39c::t_41f6ffd324dbe1 22
+  s_40f75a9126d39c::t_b6a71cc84e73cc 9
+  s_40f75a9126d39c::t_14b591d3287a1a 29
+apps/web/src/lib/narrative.ts
+  s_40f75a9126d39c::t_ecddcc1dd711ea 72
+  s_40f75a9126d39c::t_f52ed51dbe4e86 108-112
+  s_40f75a9126d39c::t_60ec866f6d5c1f 38-51
+  s_40f75a9126d39c::t_caae46171ba489 113-124
+  s_40f75a9126d39c::t_84230d01ec6dac 1-37,52-71,73-107
+apps/web/src/routes/NarrativePage.tsx
+  s_40f75a9126d39c::t_f8f8e2d1057c3e 1,11,17,21,26-69,103-105,176,190
+  s_40f75a9126d39c::t_cc98d8b2bf7b43 172
+  s_40f75a9126d39c::t_69d076a9fba313 13-15,18,70-71,74-101,135,161-163,166,170,173-174
+  s_40f75a9126d39c::t_42e44b6926d3b2 2-10,12,16,20,22,102,106-134,136-160,164-165,167-169,171,175,177-189,191-203
+apps/api/package.json
+  s_40f75a9126d39c::t_aa0ee6a1d6a791 16
+apps/api/src/api/narrative/NarrativeApi.ts
+  s_40f75a9126d39c::t_78c85fc18f5563 104,111
+  s_40f75a9126d39c::t_38494585188e51 1-2,4-70,95-96,101-103,105-106,108-110,112,121-122
+  s_40f75a9126d39c::t_2e0709eef6c557 71-88,97-100
+  s_40f75a9126d39c::t_59a8359e692d62 3
+  s_40f75a9126d39c::t_4a7bbf32192a71 89-94
+  s_40f75a9126d39c::t_6d239812784d56 107
+  s_40f75a9126d39c::t_9b5f2de67d2c85 113-120
+apps/api/src/services/Chunker/ChunkerService.test.ts
+  s_40f75a9126d39c::t_fce41350b4caea 1-37
+apps/api/src/api/Api.ts
+  s_40f75a9126d39c::t_ea39e6539666c7 4,16-17
+apps/web/src/components/narrative/MarkdownContent.tsx
+  s_40f75a9126d39c::t_1505cdfad771f4 1-41
+apps/web/src/hooks/use-commit-diff.ts
+  s_40f75a9126d39c::t_46d54e92408c3f 1-15
+apps/web/src/components/narrative/NarrativeStats.tsx
+  s_40f75a9126d39c::t_2f74215f76ee17 1-30
+apps/api/src/api/narrative/NarrativeApiLive.ts
+  s_40f75a9126d39c::t_e61bce2c49b209 11,13
+  s_40f75a9126d39c::t_7665de8806341e 9
+  s_40f75a9126d39c::t_530f5d67d97024 187-192,202-209
+  s_40f75a9126d39c::t_444b56eecc84a5 180-184,194,199
+  s_40f75a9126d39c::t_0be74d43ff34e4 143-174
+  s_40f75a9126d39c::t_b22edb6ee5be3d 210-230
+  s_40f75a9126d39c::t_29759c6d6f7830 19-49
+  s_40f75a9126d39c::t_615c62d05ee1b2 1-8,10,12,14-18,50-142,175-179,185-186,193,195-198,200-201,231-232
+apps/api/drizzle/20260611160321_deep_secret_warriors/snapshot.json
+  s_40f75a9126d39c::t_54cb0e56812006 1-2134
+apps/web/src/components/narrative/PhaseCard.tsx
+  s_40f75a9126d39c::t_a0014d6d552017 1-4,6-55,57-80
+  s_40f75a9126d39c::t_cd784b35206c0c 5
+  s_40f75a9126d39c::t_e8ec98e2003bf8 56
+apps/web/src/components/narrative/NarrativeHistoryPanel.tsx
+  s_40f75a9126d39c::t_90e70fc1b84bec 1-105
+apps/web/tailwind.css
+  s_40f75a9126d39c::t_cdcd512673134e 2
+apps/api/src/services/Synthesizer/synthesizerErrors.ts
+  s_40f75a9126d39c::t_4c09a0f1a92a1b 1-9
+apps/api/src/services/GitHub/GitHubService.ts
+  s_40f75a9126d39c::t_4eb1a7e4cb098b 45-73
+  s_40f75a9126d39c::t_85390892641de6 207
+  s_40f75a9126d39c::t_d92fc4548eb3e4 119-152
+  s_40f75a9126d39c::t_f6e39652f61c1b 208-209
+  s_40f75a9126d39c::t_8ef6ac191c07b1 29-35
+apps/api/drizzle/20260611160321_deep_secret_warriors/migration.sql
+  s_40f75a9126d39c::t_54cb0e56812006 1-93
+apps/web/package.json
+  s_40f75a9126d39c::t_f35b049cfbadea 19,34,38
+apps/web/src/components/narrative/AuthorInfluenceCard.tsx
+  s_40f75a9126d39c::t_2fb3de5b55b960 1-43
+apps/web/src/routes/LandingPage.tsx
+  s_40f75a9126d39c::t_3eea2782d2b56d 1,7,13,47,52-54,71,84-120,122-138,140-157,159-194,196-197,199-200
+  s_40f75a9126d39c::t_83ea00660627cc 2,4-5,11,15,32-38,43,46,48-51,55-68,121,139
+apps/api/src/services/Git/parseRepoUrl.ts
+  s_40f75a9126d39c::t_333eba850fcf0e 1-42,58-63
+  s_40f75a9126d39c::t_42b810c9cf9c54 43-57
+apps/web/src/components/narrative/AuthorActivityChart.tsx
+  s_40f75a9126d39c::t_539f8c8b425db9 1-37
+apps/api/src/services/Synthesizer/SynthesizerService.ts
+  s_40f75a9126d39c::t_97e9092d119d53 1-182
+apps/web/src/lib/narrative-utils.ts
+  s_40f75a9126d39c::t_dd6dec0dec3bbe 67,70-75,78-80,83,85,87,89-93,98-105,107,110-111,114-124
+  s_40f75a9126d39c::t_41e81403c40a8b 1-10,36-66,68-69,76-77,81-82,84,86,88,94-97,106,108-109,112-113,125-127
+  s_40f75a9126d39c::t_43268f7eb05504 11-35
+apps/web/src/lib/narrative-utils.test.ts
+  s_40f75a9126d39c::t_3f281d9eb288a6 1-54
+apps/web/src/hooks/use-narratives.ts
+  s_40f75a9126d39c::t_5bfb800722114b 1-21
+apps/api/src/services/Token/TokenService.ts
+  s_40f75a9126d39c::t_3a158520ed4c3a 9,12,44,70-92,94-97,99-103,105-106,136-206,214
+apps/api/src/services/Narrative/narrativeTypes.ts
+  s_40f75a9126d39c::t_ef6dc799eb7839 50-55
+  s_40f75a9126d39c::t_4ad7b0089416b0 49,56-64
+  s_40f75a9126d39c::t_754a06028be692 1-48
+apps/api/src/services/Git/parseGitLog.test.ts
+  s_40f75a9126d39c::t_7ae69df9dcdbac 1-25
+apps/api/src/services/Git/parseGitLog.ts
+  s_40f75a9126d39c::t_e8c88e048078ee 8-11,15
+  s_40f75a9126d39c::t_cc030c3ebbf8f9 1-7,12-14,16-66
+apps/web/src/components/narrative/CommitDiffView.tsx
+  s_40f75a9126d39c::t_527f8c644ba4e0 1-56
+apps/api/src/db/schema/narrative.ts
+  s_40f75a9126d39c::t_2e8cd7843d219d 1-147
+apps/web/src/components/narrative/CommitList.tsx
+  s_40f75a9126d39c::t_6106f59c15a0ee 6-7,9-12,14-16,22,26-27,31-39,86-92
+  s_40f75a9126d39c::t_2013229974aa5b 1-5,8,13,17-21,23-25,28-29,55-85
+  s_40f75a9126d39c::t_7c447a9171822f 30,40-54
+apps/api/src/services/Narrative/NarrativeService.ts
+  s_40f75a9126d39c::t_a686a7193b3a21 554
+  s_40f75a9126d39c::t_240e02edbb9f94 166-221
+  s_40f75a9126d39c::t_3258ef4cfac960 15
+  s_40f75a9126d39c::t_df1686a558317f 573-621
+  s_40f75a9126d39c::t_facf852bebd2ca 1
+  s_40f75a9126d39c::t_c29d8f7590f716 3-14,16-18,23-154,157-165,222-440,453,469-505,508-509,523-553,555-570,622-623,626-630
+  s_40f75a9126d39c::t_6d7c05332e1c68 454-468
+  s_40f75a9126d39c::t_bec90e841016db 571-572
+  s_40f75a9126d39c::t_95762cad9914ea 441-452
+  s_40f75a9126d39c::t_6638b9e632364f 510-522
+  s_40f75a9126d39c::t_26cbadeb649745 19-21
+  s_40f75a9126d39c::t_762ca91e23b6b9 506-507
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "30b03b869c6145964e48723f1de563b11e1a8654",
+  "prompts": {},
+  "humans": {
+    "h_a9e13ec10ed6a5": {
+      "author": "Parshva <shahparshva72@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_40f75a9126d39c": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "d4a1cccb-5705-477f-967a-9099c22b33fb",
+        "model": "default"
+      },
+      "human_author": "Parshva <shahparshva72@gmail.com>"
+    }
+  }
+}
