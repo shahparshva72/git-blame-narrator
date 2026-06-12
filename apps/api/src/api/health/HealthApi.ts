@@ -10,11 +10,19 @@ export class DbHealthStatus extends Schema.Class<DbHealthStatus>("DbHealthStatus
   database: Schema.Literal("connected"),
 }) {}
 
+export class RedisHealthStatus extends Schema.Class<RedisHealthStatus>("RedisHealthStatus")({
+  status: Schema.Literal("ok"),
+  redis: Schema.Literal("connected"),
+}) {}
+
 export class HealthApi extends HttpApiGroup.make("health", { topLevel: true }).add(
   HttpApiEndpoint.get("health", "/health", {
     success: HealthStatus,
   }),
   HttpApiEndpoint.get("healthDb", "/health/db", {
     success: DbHealthStatus,
+  }),
+  HttpApiEndpoint.get("healthRedis", "/health/redis", {
+    success: RedisHealthStatus,
   }),
 ) {}

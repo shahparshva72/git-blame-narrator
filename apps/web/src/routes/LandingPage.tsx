@@ -12,7 +12,12 @@ import { Progress } from "@/components/ui/progress"
 import { useMe } from "@/hooks/use-auth"
 import { narrativesQueryKey } from "@/hooks/use-narratives"
 import { isAuthenticated } from "@/lib/auth"
-import { createNarrative, NarrativeApiError } from "@/lib/narrative"
+import {
+  createNarrative,
+  jobStatusLabel,
+  NarrativeApiError,
+  pollJobUntilComplete,
+} from "@/lib/narrative"
 
 function isLikelyPrivateRepoUrl(url: string) {
   const trimmed = url.trim()
@@ -29,30 +34,36 @@ function isLikelyPrivateRepoUrl(url: string) {
   }
 }
 
-const loadingStages = [
-  "Cloning repository…",
-  "Parsing git history…",
-  "Chunking commits into phases…",
-  "Synthesizing narrative…",
-]
-
 export function LandingPage() {
   const [repoUrl, setRepoUrl] = useState("")
   const [filePath, setFilePath] = useState("")
   const [showPrivatePrompt, setShowPrivatePrompt] = useState(false)
-  const [loadingStage, setLoadingStage] = useState(0)
+  const [loadingLabel, setLoadingLabel] = useState("Starting…")
+  const [loadingProgress, setLoadingProgress] = useState(10)
   const { data: me } = useMe()
   const signedIn = isAuthenticated(me)
   const navigate = useNavigate()
   const queryClient = useQueryClient()
 
   const generateMutation = useMutation({
-    mutationFn: createNarrative,
-    onSuccess: (narrative) => {
+    mutationFn: async (input: { repoUrl: string; filePath: string }) => {
+      const result = await createNarrative(input)
+      if (!result.async) {
+        return result.narrative.id
+      }
+
+      return pollJobUntilComplete(result.jobId, (job) => {
+        setLoadingLabel(jobStatusLabel(job.status))
+        if (job.totalPhases > 0) {
+          setLoadingProgress(Math.min(95, 20 + (job.completedPhases / job.totalPhases) * 75))
+        }
+      })
+    },
+    onSuccess: (narrativeId) => {
       if (signedIn) {
         void queryClient.invalidateQueries({ queryKey: narrativesQueryKey })
       }
-      navigate(`/narrative/${narrative.id}`)
+      navigate(`/narrative/${narrativeId}`)
     },
     onError: (error) => {
       if (error instanceof NarrativeApiError && error.action === "github_auth_required") {
@@ -106,20 +117,13 @@ export function LandingPage() {
                 }
 
                 setShowPrivatePrompt(false)
-                setLoadingStage(0)
+                setLoadingLabel("Starting…")
+                setLoadingProgress(10)
 
-                const interval = window.setInterval(() => {
-                  setLoadingStage((current) => (current + 1) % loadingStages.length)
-                }, 4000)
-
-                generateMutation.mutate(
-                  { repoUrl: repoUrl.trim(), filePath: filePath.trim() },
-                  {
-                    onSettled: () => {
-                      window.clearInterval(interval)
-                    },
-                  },
-                )
+                generateMutation.mutate({
+                  repoUrl: repoUrl.trim(),
+                  filePath: filePath.trim(),
+                })
               }}
             >
               <div className="space-y-2">
@@ -154,9 +158,9 @@ export function LandingPage() {
                 <div className="space-y-3 rounded-lg border bg-muted/30 p-4">
                   <div className="flex items-center gap-2 text-sm font-medium">
                     <Loader2 className="size-4 animate-spin text-primary" />
-                    {loadingStages[loadingStage]}
+                    {loadingLabel}
                   </div>
-                  <Progress value={((loadingStage + 1) / loadingStages.length) * 100} />
+                  <Progress value={loadingProgress} />
                   <p className="text-xs text-muted-foreground">
                     Large repositories can take up to a minute while we clone history and synthesize
                     the story. Previously generated narratives load instantly.

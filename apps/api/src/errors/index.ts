@@ -24,3 +24,8 @@ export class RepoAccessDeniedError extends Schema.TaggedErrorClass<RepoAccessDen
     message: Schema.String,
   },
 ) {}
+
+export class RateLimitError extends Schema.TaggedErrorClass<RateLimitError>()("RateLimitError", {
+  message: Schema.String,
+  retryAfterSeconds: Schema.Number,
+}) {}

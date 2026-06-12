@@ -62,3 +62,7 @@ export type NarrativeSummary = {
   totalCommits: number;
   totalAuthors: number;
 };
+
+export type GenerateResult =
+  | { kind: "sync"; narrative: FileNarrative }
+  | { kind: "async"; jobId: string };

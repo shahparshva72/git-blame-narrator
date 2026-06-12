@@ -2,8 +2,11 @@ import { Effect, Layer } from "effect";
 import { HttpServerRequest } from "effect/unstable/http/HttpServerRequest";
 import { HttpApiBuilder } from "effect/unstable/httpapi";
 import { Api } from "../Api";
+import * as HttpServerResponse from "effect/unstable/http/HttpServerResponse";
 import {
   AuthorInfluenceSchema,
+  CreateNarrativeAsyncResponse,
+  CreateNarrativeSyncResponse,
   FileNarrativeResponse,
   NarrativeAuthorSchema,
   CommitDiffResponse,
@@ -15,9 +18,15 @@ import {
 import { SessionLive, SessionService } from "../../services/Session/SessionService";
 import { readCookie, SESSION_COOKIE } from "../../services/Auth/cookies";
 import { NarrativeLive, NarrativeService } from "../../services/Narrative/NarrativeService";
+import {
+  RateLimitExceededError,
+  RateLimitLive,
+  RateLimitService,
+} from "../../services/RateLimit/RateLimitService";
 import type { FileNarrative } from "../../services/Narrative/narrativeTypes";
 import {
   NotFoundError,
+  RateLimitError,
   RepoAccessDeniedError,
   UnauthorizedError,
 } from "../../errors";
@@ -126,9 +135,16 @@ const toResponse = (narrative: FileNarrative) =>
     ),
   });
 
-const readSessionUserId = Effect.gen(function* () {
+const readRequestMeta = Effect.gen(function* () {
   const request = yield* HttpServerRequest;
-  const sessionToken = readCookie(request.cookies, SESSION_COOKIE);
+  return {
+    ipAddress: request.remoteAddress.toString(),
+    sessionToken: readCookie(request.cookies, SESSION_COOKIE),
+  };
+});
+
+const readSessionUserId = Effect.gen(function* () {
+  const { sessionToken } = yield* readRequestMeta;
   if (!sessionToken) {
     return undefined;
   }
@@ -174,20 +190,70 @@ export const NarrativeApiLive = HttpApiBuilder.group(Api, "narratives", (handler
     )
     .handle("create", ({ payload }) =>
       Effect.gen(function* () {
+        const { ipAddress, sessionToken } = yield* readRequestMeta;
+        const rateLimit = yield* RateLimitService;
+
+        if (ipAddress) {
+          yield* rateLimit.checkNarrativeCreateIp(ipAddress).pipe(
+            Effect.catchIf(
+              (error): error is RateLimitExceededError =>
+                error instanceof RateLimitExceededError,
+              (error) =>
+                Effect.fail(
+                  new RateLimitError({
+                    message: "Too many narrative requests. Try again later.",
+                    retryAfterSeconds: error.retryAfterSeconds,
+                  }),
+                ),
+            ),
+          );
+        }
+
+        if (sessionToken) {
+          yield* rateLimit.checkAuthenticatedToken(sessionToken).pipe(
+            Effect.catchIf(
+              (error): error is RateLimitExceededError =>
+                error instanceof RateLimitExceededError,
+              (error) =>
+                Effect.fail(
+                  new RateLimitError({
+                    message: "Rate limit exceeded for your session.",
+                    retryAfterSeconds: error.retryAfterSeconds,
+                  }),
+                ),
+            ),
+          );
+        }
+
         const narratives = yield* NarrativeService;
         const userId = yield* readSessionUserId;
 
-        const narrative = yield* narratives.generate({
+        const result = yield* narratives.generate({
           repoUrl: payload.repoUrl,
           filePath: payload.filePath,
           ...(userId ? { userId } : {}),
         });
 
-        return toResponse(narrative);
+        if (result.kind === "async") {
+          return new CreateNarrativeAsyncResponse({
+            async: true,
+            jobId: result.jobId,
+          });
+        }
+
+        return new CreateNarrativeSyncResponse({
+          async: false,
+          narrative: toResponse(result.narrative),
+        });
       }).pipe(
         mapDeclaredErrors(
-          (error): error is UnauthorizedError | RepoAccessDeniedError =>
-            isUnauthorizedError(error) || isRepoAccessDeniedError(error),
+          (error): error is UnauthorizedError | RepoAccessDeniedError | RateLimitError =>
+            isUnauthorizedError(error) ||
+            isRepoAccessDeniedError(error) ||
+            (typeof error === "object" &&
+              error !== null &&
+              "_tag" in error &&
+              error._tag === "RateLimitError"),
         ),
       ),
     )
@@ -199,6 +265,27 @@ export const NarrativeApiLive = HttpApiBuilder.group(Api, "narratives", (handler
         const narrative = yield* narratives.getById(params.id, userId);
 
         return toResponse(narrative);
+      }).pipe(
+        mapDeclaredErrors(
+          (error): error is NotFoundError | RepoAccessDeniedError | UnauthorizedError =>
+            isNotFoundError(error) ||
+            isRepoAccessDeniedError(error) ||
+            isUnauthorizedError(error),
+        ),
+      ),
+    )
+    .handle("exportMarkdown", ({ params }) =>
+      Effect.gen(function* () {
+        const narratives = yield* NarrativeService;
+        const userId = yield* readSessionUserId;
+        const markdown = yield* narratives.exportMarkdown(params.id, userId);
+
+        return HttpServerResponse.text(markdown, {
+          headers: {
+            "Content-Type": "text/markdown; charset=utf-8",
+            "Content-Disposition": `attachment; filename="narrative-${params.id}.md"`,
+          },
+        });
       }).pipe(
         mapDeclaredErrors(
           (error): error is NotFoundError | RepoAccessDeniedError | UnauthorizedError =>
@@ -229,4 +316,4 @@ export const NarrativeApiLive = HttpApiBuilder.group(Api, "narratives", (handler
         ),
       ),
     ),
-).pipe(Layer.provide(Layer.mergeAll(NarrativeLive, SessionLive)));
+).pipe(Layer.provide(Layer.mergeAll(NarrativeLive, SessionLive, RateLimitLive)));

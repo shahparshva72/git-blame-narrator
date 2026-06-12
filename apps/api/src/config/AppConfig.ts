@@ -16,6 +16,7 @@ export const AppConfig = {
     Config.withDefault("repo read:user user:email"),
   ),
   sessionTtlHours: Config.number("SESSION_TTL_HOURS").pipe(Config.withDefault(168)),
+  redisUrl: Config.string("REDIS_URL").pipe(Config.withDefault("redis://localhost:6379")),
 } as const;
 
 export const loadAppConfig = Effect.gen(function* () {

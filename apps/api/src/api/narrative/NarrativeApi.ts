@@ -1,6 +1,11 @@
 import { Schema } from "effect";
 import { HttpApiEndpoint, HttpApiGroup } from "effect/unstable/httpapi";
-import { NotFoundError, RepoAccessDeniedError, UnauthorizedError } from "../../errors";
+import {
+  NotFoundError,
+  RateLimitError,
+  RepoAccessDeniedError,
+  UnauthorizedError,
+} from "../../errors";
 
 export class NarrativeAuthorSchema extends Schema.Class<NarrativeAuthorSchema>(
   "NarrativeAuthorSchema",
@@ -92,6 +97,25 @@ export class CommitDiffResponse extends Schema.Class<CommitDiffResponse>("Commit
   diff: Schema.String,
 }) {}
 
+export class CreateNarrativeAsyncResponse extends Schema.Class<CreateNarrativeAsyncResponse>(
+  "CreateNarrativeAsyncResponse",
+)({
+  async: Schema.Literal(true),
+  jobId: Schema.String,
+}) {}
+
+export class CreateNarrativeSyncResponse extends Schema.Class<CreateNarrativeSyncResponse>(
+  "CreateNarrativeSyncResponse",
+)({
+  async: Schema.Literal(false),
+  narrative: FileNarrativeResponse,
+}) {}
+
+export const CreateNarrativeResponse = Schema.Union([
+  CreateNarrativeAsyncResponse,
+  CreateNarrativeSyncResponse,
+]);
+
 export class NarrativeApi extends HttpApiGroup.make("narratives", { topLevel: true })
   .add(
     HttpApiEndpoint.get("list", "/narratives", {
@@ -100,8 +124,8 @@ export class NarrativeApi extends HttpApiGroup.make("narratives", { topLevel: tr
     }),
     HttpApiEndpoint.post("create", "/narratives", {
       payload: CreateNarrativeRequest,
-      success: FileNarrativeResponse,
-      error: Schema.Union([UnauthorizedError, RepoAccessDeniedError]),
+      success: CreateNarrativeResponse,
+      error: Schema.Union([UnauthorizedError, RepoAccessDeniedError, RateLimitError]),
     }),
     HttpApiEndpoint.get("getById", "/narratives/:id", {
       params: {
@@ -116,6 +140,13 @@ export class NarrativeApi extends HttpApiGroup.make("narratives", { topLevel: tr
         hash: Schema.String,
       },
       success: CommitDiffResponse,
+      error: Schema.Union([NotFoundError, RepoAccessDeniedError, UnauthorizedError]),
+    }),
+    HttpApiEndpoint.get("exportMarkdown", "/narratives/:id/export.md", {
+      params: {
+        id: Schema.String,
+      },
+      success: Schema.String,
       error: Schema.Union([NotFoundError, RepoAccessDeniedError, UnauthorizedError]),
     }),
   )

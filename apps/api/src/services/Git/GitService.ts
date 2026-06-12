@@ -81,6 +81,38 @@ export class GitService extends Context.Service<GitService>()("GitService", {
         )
         .pipe(Effect.map((code) => Number(code) === 0));
 
+    const countFileCommits = (repoPath: string, filePath: string) =>
+      Effect.gen(function* () {
+        const normalizedPath = normalizeRepoFilePath(filePath);
+        const exists = yield* fileExists(repoPath, normalizedPath);
+        if (!exists) {
+          return yield* Effect.fail(
+            new FileNotFoundError({
+              repo: repoPath,
+              filePath: normalizedPath,
+            }),
+          );
+        }
+
+        const output = yield* runGit(repoPath, [
+          "rev-list",
+          "--count",
+          "HEAD",
+          "--",
+          normalizedPath,
+        ]).pipe(
+          Effect.mapError(
+            (error) =>
+              new GitParseError({
+                message: error.message ?? "Failed to count commits",
+              }),
+          ),
+        );
+
+        const count = Number.parseInt(output.trim(), 10);
+        return Number.isFinite(count) ? count : 0;
+      });
+
     const getFileHistory = (repoPath: string, filePath: string) =>
       Effect.gen(function* () {
         const normalizedPath = normalizeRepoFilePath(filePath);
@@ -148,6 +180,7 @@ export class GitService extends Context.Service<GitService>()("GitService", {
     return {
       parseRepoUrl,
       cloneRepo,
+      countFileCommits,
       getFileHistory,
       getCommitFileDiff,
     };

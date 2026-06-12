@@ -1,0 +1,2 @@
+CREATE INDEX "session_expires_at_idx" ON "session" ("expires_at");--> statement-breakpoint
+CREATE INDEX "narratives_cache_lookup_idx" ON "narratives" ("repo","file_path","is_private","created_by_user_id");

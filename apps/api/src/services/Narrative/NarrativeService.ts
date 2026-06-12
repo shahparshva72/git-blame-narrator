@@ -9,16 +9,27 @@ import {
   narratives,
   phases,
 } from "../../db/schema/narrative";
+import { CacheLive, CacheService } from "../Cache/CacheService";
 import { ChunkerLive, ChunkerService } from "../Chunker/ChunkerService";
 import type { FileCommit } from "../Git/gitTypes";
 import { GitLive, GitService } from "../Git/GitService";
 import { normalizeRepoFilePath, repoSlugToParsedRepo } from "../Git/parseRepoUrl";
 import { GitHubLive, GitHubService } from "../GitHub/GitHubService";
+import { JobQueueLive, JobQueueService } from "../JobQueue/JobQueueService";
+import type { JobPayload } from "../JobQueue/jobTypes";
 import { SynthesizerLive, SynthesizerService } from "../Synthesizer/SynthesizerService";
 import { TokenLive, TokenService } from "../Token/TokenService";
-import type { AuthorInfluence, CommitDiff, FileNarrative, NarrativeSummary } from "./narrativeTypes";
+import { exportNarrativeMarkdown } from "./exportMarkdown";
+import type {
+  AuthorInfluence,
+  CommitDiff,
+  FileNarrative,
+  GenerateResult,
+  NarrativeSummary,
+} from "./narrativeTypes";
 
 const MAX_DIFF_CHARS = 50_000;
+const SYNC_COMMIT_THRESHOLD = 500;
 
 const computeAuthorInfluences = (fileCommits: FileCommit[]): AuthorInfluence[] => {
   const byEmail = new Map<
@@ -161,6 +172,8 @@ export class NarrativeService extends Context.Service<NarrativeService>()("Narra
     const synthesizer = yield* SynthesizerService;
     const github = yield* GitHubService;
     const tokens = yield* TokenService;
+    const cache = yield* CacheService;
+    const jobQueue = yield* JobQueueService;
 
     const resolveAccessToken = (userId?: string) =>
       userId ? tokens.getAccessToken(userId) : Effect.succeed(undefined);
@@ -392,9 +405,114 @@ export class NarrativeService extends Context.Service<NarrativeService>()("Narra
               );
             }
 
+            yield* cache.invalidateRepoFile(input.repo, input.filePath);
+
             return narrative.id;
           }),
         );
+      });
+
+    type PipelineProgress = {
+      status: "cloning" | "parsing" | "chunking" | "synthesizing" | "persisting";
+      completedPhases?: number;
+      totalPhases?: number;
+    };
+
+    const buildFromClone = (input: {
+      repo: { slug: string };
+      filePath: string;
+      repoPath: string;
+      isPrivate: boolean;
+      userId?: string;
+      onProgress?: (update: PipelineProgress) => Effect.Effect<unknown, unknown>;
+    }) =>
+      Effect.gen(function* () {
+        yield* input.onProgress?.({ status: "parsing" }) ?? Effect.void;
+
+        const fileCommits = yield* git.getFileHistory(input.repoPath, input.filePath);
+
+        yield* input.onProgress?.({ status: "chunking" }) ?? Effect.void;
+
+        const commitPhases = chunker.chunkCommits(fileCommits);
+        const totalPhases = commitPhases.length;
+
+        yield* input.onProgress?.({
+          status: "synthesizing",
+          completedPhases: 0,
+          totalPhases,
+        }) ?? Effect.void;
+
+        const phaseSummaries = yield* synthesizer.summarizePhases(input.filePath, commitPhases);
+        const authorStats = computeAuthorInfluences(fileCommits);
+
+        const fullStory = yield* synthesizer.synthesizeNarrative({
+          repo: input.repo.slug,
+          filePath: input.filePath,
+          totalCommits: fileCommits.length,
+          totalAuthors: authorStats.length,
+          phaseSummaries,
+        });
+
+        yield* input.onProgress?.({
+          status: "persisting",
+          completedPhases: totalPhases,
+          totalPhases,
+        }) ?? Effect.void;
+
+        const phaseData = commitPhases.map((phase, index) => ({
+          phaseId: phase.id,
+          title: phaseSummaries[index]?.title ?? phase.title,
+          summary: phaseSummaries[index]?.summary ?? "",
+          startDate: phase.startDate,
+          endDate: phase.endDate,
+          turningPoint: phase.turningPoint,
+          keyChanges: phase.keyChanges,
+          commits: phase.commits,
+        }));
+
+        const narrativeId = yield* persistNarrative({
+          repo: input.repo.slug,
+          filePath: input.filePath,
+          isPrivate: input.isPrivate,
+          ...(input.userId ? { userId: input.userId } : {}),
+          fullStory,
+          fileCommits,
+          phaseSummaries: phaseData,
+          authorStats,
+        });
+
+        return yield* loadNarrative(narrativeId);
+      });
+
+    const runPipeline = (input: {
+      repoUrl: string;
+      filePath: string;
+      userId?: string;
+      onProgress?: (update: PipelineProgress) => Effect.Effect<unknown, unknown>;
+    }) =>
+      Effect.gen(function* () {
+        const repo = yield* git.parseRepoUrl(input.repoUrl);
+        const filePath = normalizeRepoFilePath(input.filePath);
+        const accessToken = yield* resolveAccessToken(input.userId);
+        const access = yield* ensureRepoAccess({
+          slug: repo.slug,
+          ...(input.userId ? { userId: input.userId } : {}),
+          ...(accessToken ? { accessToken } : {}),
+        });
+
+        yield* input.onProgress?.({ status: "cloning" }) ?? Effect.void;
+
+        const cloneToken = access.isPrivate ? access.accessToken : accessToken;
+        const repoPath = yield* git.cloneRepo(repo, cloneToken ? { accessToken: cloneToken } : {});
+
+        return yield* buildFromClone({
+          repo,
+          filePath,
+          repoPath,
+          isPrivate: access.isPrivate,
+          ...(input.userId ? { userId: input.userId } : {}),
+          ...(input.onProgress ? { onProgress: input.onProgress } : {}),
+        });
       });
 
     const loadNarrative = (id: string) =>
@@ -495,6 +613,37 @@ export class NarrativeService extends Context.Service<NarrativeService>()("Narra
         }
       });
 
+    const processJob = (payload: JobPayload) =>
+      Effect.gen(function* () {
+        yield* jobQueue.updateStatus(payload.jobId, "cloning");
+
+        const narrative = yield* runPipeline({
+          repoUrl: payload.repoUrl,
+          filePath: payload.filePath,
+          ...(payload.userId ? { userId: payload.userId } : {}),
+          onProgress: (update) =>
+            jobQueue
+              .updateStatus(payload.jobId, update.status, {
+                ...(update.completedPhases !== undefined
+                  ? { completedPhases: update.completedPhases }
+                  : {}),
+                ...(update.totalPhases !== undefined ? { totalPhases: update.totalPhases } : {}),
+              })
+              .pipe(Effect.asVoid),
+        });
+
+        yield* jobQueue.updateStatus(payload.jobId, "complete", {
+          narrativeId: narrative.id,
+          completedPhases: narrative.phases.length,
+          totalPhases: narrative.phases.length,
+        });
+
+        yield* cache.setNarrative(narrative, payload.userId);
+      });
+
+    yield* Effect.forkDetach(jobQueue.startWorkers((payload) => processJob(payload)));
+    yield* Effect.log("Job queue workers started");
+
     return {
       generate: (input: { repoUrl: string; filePath: string; userId?: string }) =>
         Effect.gen(function* () {
@@ -517,56 +666,80 @@ export class NarrativeService extends Context.Service<NarrativeService>()("Narra
           if (cached) {
             const cachedToken = yield* resolveAccessToken(input.userId);
             yield* verifyPrivateAccess(cached, input.userId, cachedToken);
-            return cached;
+            return { kind: "sync", narrative: cached } satisfies GenerateResult;
           }
 
           const cloneToken = access.isPrivate ? access.accessToken : accessToken;
-          const repoPath = yield* git.cloneRepo(repo, (cloneToken ? { accessToken: cloneToken } : {}));
+          const repoPath = yield* git.cloneRepo(repo, cloneToken ? { accessToken: cloneToken } : {});
+          const commitCount = yield* git.countFileCommits(repoPath, filePath);
 
-          const fileCommits = yield* git.getFileHistory(repoPath, filePath);
-          const commitPhases = chunker.chunkCommits(fileCommits);
-          const phaseSummaries = yield* synthesizer.summarizePhases(filePath, commitPhases);
-          const authorStats = computeAuthorInfluences(fileCommits);
+          if (commitCount > SYNC_COMMIT_THRESHOLD) {
+            const jobId = yield* jobQueue.enqueue({
+              repo: repo.slug,
+              filePath,
+              repoUrl: input.repoUrl,
+              ...(input.userId ? { userId: input.userId } : {}),
+            });
+            return { kind: "async", jobId } satisfies GenerateResult;
+          }
 
-          const fullStory = yield* synthesizer.synthesizeNarrative({
-            repo: repo.slug,
+          const narrative = yield* buildFromClone({
+            repo,
             filePath,
-            totalCommits: fileCommits.length,
-            totalAuthors: authorStats.length,
-            phaseSummaries,
-          });
-
-          const phaseData = commitPhases.map((phase, index) => ({
-            phaseId: phase.id,
-            title: phaseSummaries[index]?.title ?? phase.title,
-            summary: phaseSummaries[index]?.summary ?? "",
-            startDate: phase.startDate,
-            endDate: phase.endDate,
-            turningPoint: phase.turningPoint,
-            keyChanges: phase.keyChanges,
-            commits: phase.commits,
-          }));
-
-          const narrativeId = yield* persistNarrative({
-            repo: repo.slug,
-            filePath,
+            repoPath,
             isPrivate: access.isPrivate,
             ...(input.userId ? { userId: input.userId } : {}),
-            fullStory,
-            fileCommits,
-            phaseSummaries: phaseData,
-            authorStats,
           });
 
-          return yield* loadNarrative(narrativeId);
+          yield* cache.setNarrative(narrative, input.userId);
+
+          return { kind: "sync", narrative } satisfies GenerateResult;
         }),
 
+      processJob,
+
       getById: (id: string, userId?: string) =>
+        Effect.gen(function* () {
+          const cached = yield* cache.getNarrative(id, userId);
+          const narrative = cached ?? (yield* loadNarrative(id));
+          const accessToken = yield* resolveAccessToken(userId);
+          yield* verifyPrivateAccess(narrative, userId, accessToken);
+
+          if (!cached) {
+            yield* cache.setNarrative(narrative, userId);
+          }
+
+          return narrative;
+        }),
+
+      exportMarkdown: (id: string, userId?: string) =>
         Effect.gen(function* () {
           const narrative = yield* loadNarrative(id);
           const accessToken = yield* resolveAccessToken(userId);
           yield* verifyPrivateAccess(narrative, userId, accessToken);
-          return narrative;
+          return exportNarrativeMarkdown(narrative);
+        }),
+
+      getJobStatus: (jobId: string, userId?: string) =>
+        Effect.gen(function* () {
+          const job = yield* jobQueue.getStatus(jobId);
+
+          if (job.userId && job.userId !== userId) {
+            return yield* Effect.fail(
+              new RepoAccessDeniedError({
+                repo: job.repo,
+                message: "You do not have access to this job",
+              }),
+            );
+          }
+
+          if (job.narrativeId) {
+            const narrative = yield* loadNarrative(job.narrativeId);
+            const accessToken = yield* resolveAccessToken(userId);
+            yield* verifyPrivateAccess(narrative, userId, accessToken);
+          }
+
+          return job;
         }),
 
       listForUser,
@@ -625,6 +798,15 @@ export class NarrativeService extends Context.Service<NarrativeService>()("Narra
 
 export const NarrativeLive = Layer.effect(NarrativeService, NarrativeService.make).pipe(
   Layer.provide(
-    Layer.mergeAll(DrizzleLive, GitLive, ChunkerLive, SynthesizerLive, GitHubLive, TokenLive),
+    Layer.mergeAll(
+      DrizzleLive,
+      GitLive,
+      ChunkerLive,
+      SynthesizerLive,
+      GitHubLive,
+      TokenLive,
+      CacheLive,
+      JobQueueLive,
+    ),
   ),
 );

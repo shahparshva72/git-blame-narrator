@@ -40,6 +40,12 @@ export const narratives = pgTable(
   (table) => [
     index("narratives_repo_file_idx").on(table.repo, table.filePath),
     index("narratives_created_by_idx").on(table.createdByUserId),
+    index("narratives_cache_lookup_idx").on(
+      table.repo,
+      table.filePath,
+      table.isPrivate,
+      table.createdByUserId,
+    ),
   ],
 );
 

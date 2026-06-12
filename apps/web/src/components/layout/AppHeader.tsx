@@ -1,6 +1,7 @@
 import { GitBranch } from "lucide-react"
 import { Link } from "react-router"
 import { AuthControls } from "@/components/auth/AuthControls"
+import { ThemeToggle } from "@/components/layout/ThemeToggle"
 
 export function AppHeader() {
   return (
@@ -12,7 +13,10 @@ export function AppHeader() {
           </div>
           <span>Git Blame Narrator</span>
         </Link>
-        <AuthControls />
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <AuthControls />
+        </div>
       </div>
     </header>
   )

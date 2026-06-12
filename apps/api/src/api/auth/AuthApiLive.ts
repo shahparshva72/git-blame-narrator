@@ -11,8 +11,10 @@ import {
   MeAuthenticated,
   MeUnauthenticated,
 } from "./AuthApi";
+import { RateLimitError } from "../../errors";
 import { OAuthError } from "../../services/Auth/authErrors";
 import { AuthLive, AuthService } from "../../services/Auth/AuthService";
+import { RateLimitExceededError, RateLimitLive, RateLimitService } from "../../services/RateLimit/RateLimitService";
 import {
   clearOAuthStateCookie,
   clearSessionCookie,
@@ -43,6 +45,25 @@ export const AuthApiLive = HttpApiBuilder.group(Api, "auth", (handlers) =>
   handlers
     .handle("githubSignIn", ({ query }) =>
       Effect.gen(function* () {
+        const { ipAddress } = yield* readRequestMeta;
+        const rateLimit = yield* RateLimitService;
+
+        if (ipAddress) {
+          yield* rateLimit.checkOAuthIp(ipAddress).pipe(
+            Effect.catchIf(
+              (error): error is RateLimitExceededError =>
+                error instanceof RateLimitExceededError,
+              (error) =>
+                Effect.fail(
+                  new RateLimitError({
+                    message: "Too many OAuth attempts. Try again later.",
+                    retryAfterSeconds: error.retryAfterSeconds,
+                  }),
+                ),
+            ),
+          );
+        }
+
         const auth = yield* AuthService;
         const result = yield* auth.startGitHubSignIn(query.redirect_to);
 
@@ -102,7 +123,7 @@ export const AuthApiLive = HttpApiBuilder.group(Api, "auth", (handlers) =>
         return yield* clearSessionCookie(response);
       }).pipe(Effect.orDie),
     ),
-).pipe(Layer.provide(AuthLive));
+).pipe(Layer.provide(Layer.mergeAll(AuthLive, RateLimitLive)));
 
 export const MeApiLive = HttpApiBuilder.group(Api, "me", (handlers) =>
   handlers

@@ -13,6 +13,8 @@ import { AuthorActivityChart } from "@/components/narrative/AuthorActivityChart"
 import { AuthorInfluenceCard } from "@/components/narrative/AuthorInfluenceCard"
 import { MarkdownContent } from "@/components/narrative/MarkdownContent"
 import { NarrativeStats } from "@/components/narrative/NarrativeStats"
+import { ExportMenu } from "@/components/narrative/ExportMenu"
+import { ShareButton } from "@/components/narrative/ShareButton"
 import { Timeline } from "@/components/narrative/Timeline"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -91,12 +93,16 @@ export function NarrativePage() {
               <h1 className="font-mono text-3xl font-bold tracking-tight">{data.filePath}</h1>
               <p className="mt-2 text-muted-foreground">A generated biography of this file&apos;s git history.</p>
             </div>
-            <Button asChild className="shrink-0" size="sm" variant="outline">
-              <a href={githubFileUrl(data.repo, data.filePath)} rel="noreferrer noopener" target="_blank">
-                View on GitHub
-                <ExternalLink className="size-4" />
-              </a>
-            </Button>
+            <div className="flex flex-wrap items-center gap-2">
+              <ExportMenu filePath={data.filePath} narrativeId={data.id} />
+              <ShareButton isPrivate={data.isPrivate} />
+              <Button asChild className="shrink-0" size="sm" variant="outline">
+                <a href={githubFileUrl(data.repo, data.filePath)} rel="noreferrer noopener" target="_blank">
+                  View on GitHub
+                  <ExternalLink className="size-4" />
+                </a>
+              </Button>
+            </div>
           </div>
 
           <NarrativeStats formattedDate={formatNarrativeDate(data.generatedAt)} narrative={data} />

@@ -22,26 +22,32 @@ importers:
     dependencies:
       '@effect/ai-openai':
         specifier: 4.0.0-beta.78
-        version: 4.0.0-beta.78(effect@4.0.0-beta.79)
+        version: 4.0.0-beta.78(effect@4.0.0-beta.83)
+      '@effect/experimental':
+        specifier: 0.60.0
+        version: 0.60.0(@effect/platform@0.96.1(effect@4.0.0-beta.83))(effect@4.0.0-beta.83)(ioredis@5.11.1)
       '@effect/platform-node':
         specifier: beta
-        version: 4.0.0-beta.79(effect@4.0.0-beta.79)(ioredis@5.11.1)
+        version: 4.0.0-beta.83(effect@4.0.0-beta.83)(ioredis@5.11.1)
       '@effect/sql-pg':
         specifier: beta
-        version: 4.0.0-beta.79(effect@4.0.0-beta.79)
+        version: 4.0.0-beta.83(effect@4.0.0-beta.83)
       drizzle-orm:
         specifier: 1.0.0-rc.3
-        version: 1.0.0-rc.3(@effect/sql-pg@4.0.0-beta.79(effect@4.0.0-beta.79))(@types/pg@8.20.0)(effect@4.0.0-beta.79)(pg@8.21.0)(zod@4.4.3)
+        version: 1.0.0-rc.3(@effect/sql-pg@4.0.0-beta.83(effect@4.0.0-beta.83))(@types/pg@8.20.0)(effect@4.0.0-beta.83)(pg@8.21.0)(zod@4.4.3)
       effect:
         specifier: beta
-        version: 4.0.0-beta.79
+        version: 4.0.0-beta.83
+      ioredis:
+        specifier: ^5.11.1
+        version: 5.11.1
       pg:
         specifier: ^8.21.0
         version: 8.21.0
     devDependencies:
       '@effect/vitest':
         specifier: beta
-        version: 4.0.0-beta.79(effect@4.0.0-beta.79)(vitest@3.2.6(@types/debug@4.1.13)(@types/node@22.19.20)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.22.4)(yaml@2.9.0))
+        version: 4.0.0-beta.83(effect@4.0.0-beta.83)(vitest@3.2.6(@types/debug@4.1.13)(@types/node@22.19.20)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.22.4)(yaml@2.9.0))
       '@types/node':
         specifier: ^22.15.0
         version: 22.19.20
@@ -217,28 +223,46 @@ packages:
     peerDependencies:
       effect: ^4.0.0-beta.78
 
-  '@effect/platform-node-shared@4.0.0-beta.79':
-    resolution: {integrity: sha512-wWOFCQgQWvPaDt/wBH6xTURMc0t8kvlenT4GcDVck6kR4+odHJG5d+qfBM583d7BtuYuab/vbJrFAEKGhbSinQ==}
-    engines: {node: '>=18.0.0'}
+  '@effect/experimental@0.60.0':
+    resolution: {integrity: sha512-i5zIg7Xup2KgHyqHlYtkgqSE1bNzCL0GbbTQxrpIzKF0q/ebknOk/ox8B/gIq2vImjoEE81h/oxU+6i1NH210g==}
     peerDependencies:
-      effect: ^4.0.0-beta.79
+      '@effect/platform': ^0.96.0
+      effect: ^3.21.0
+      ioredis: ^5
+      lmdb: ^3
+    peerDependenciesMeta:
+      ioredis:
+        optional: true
+      lmdb:
+        optional: true
 
-  '@effect/platform-node@4.0.0-beta.79':
-    resolution: {integrity: sha512-gJrBa+7X04F+C49/Elwp7ah1E7MyacDYq1adeLktVCdT7iUa+YaoiienJJ8Fj4wH1D5iwwckA59xrZzi7iiEEw==}
+  '@effect/platform-node-shared@4.0.0-beta.83':
+    resolution: {integrity: sha512-+yr/+PJmKTgmJq1QOINSBPgLu7Cjc4CZcotBXnGjyDEizOmimFgTkN2B8PBJAKIKUWYWfobjXqC+58/VhhPKAw==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
-      effect: ^4.0.0-beta.79
+      effect: ^4.0.0-beta.83
+
+  '@effect/platform-node@4.0.0-beta.83':
+    resolution: {integrity: sha512-RmpVGu/+X/Bif3/g1Rzj8oFzTOknoVB3yHCa0b179vytPpKe+Kj9ZwKNcAnKWqHUDkbSPBq1Ca60mvOHr2/+LQ==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      effect: ^4.0.0-beta.83
       ioredis: ^5.7.0
 
-  '@effect/sql-pg@4.0.0-beta.79':
-    resolution: {integrity: sha512-b0zzo1pwNwGH0vwqEd4J2m/uE+QiaMnJaAP1GPat4o4fN+YYRMSxe0F9iT/gymgFfmd/1q6jz8ElTw2dsS+3qw==}
+  '@effect/platform@0.96.1':
+    resolution: {integrity: sha512-cjB1QZZYEP8JXCFNGvBLVi0T6YUBQTmOVEUA3SDbiQ6RUO+p6CE3eyD2vMWmrz5nE8yY5QSAuOV9v0boEcUv+A==}
     peerDependencies:
-      effect: ^4.0.0-beta.79
+      effect: ^3.21.2
 
-  '@effect/vitest@4.0.0-beta.79':
-    resolution: {integrity: sha512-YKHEOIruRQTxTJ0oQfoyF40c9elK5YNWjMysAi6dS/R8wfEqHLTT0w62gPZNA0mBh22icr6uckIDr4z06sbLhQ==}
+  '@effect/sql-pg@4.0.0-beta.83':
+    resolution: {integrity: sha512-IfcShHsnYLVQpXv9k/TFBJIKTJU6aNv5NnHZsG3qs/D3M3oxc4ntLyPyKyY+45IQNS5lI5pB1qsEAXPi0CC6WQ==}
     peerDependencies:
-      effect: ^4.0.0-beta.79
+      effect: ^4.0.0-beta.83
+
+  '@effect/vitest@4.0.0-beta.83':
+    resolution: {integrity: sha512-HKGnBkIAPEIDWwmwQtmGTVLN5txlB3M1lVS+BBsPt6M2CeLJ53cyc/2SBUldZM/HQ/aM7s/siiBOXsB9arRdKg==}
+    peerDependencies:
+      effect: ^4.0.0-beta.83
       vitest: ^3.0.0 || ^4.0.0
 
   '@emnapi/core@1.10.0':
@@ -2383,8 +2407,8 @@ packages:
       zod:
         optional: true
 
-  effect@4.0.0-beta.79:
-    resolution: {integrity: sha512-AwtiZ1zsbau3HS/zXlB9jRFAjRB8VoANjSwipTH0NtaMUwYPoVokgCF08FmJt9eOGPmeCQy1KRDvsuaYrP5Bhw==}
+  effect@4.0.0-beta.83:
+    resolution: {integrity: sha512-0wsak8RtgGAr9UWSbVDgJHZcUqMSvicHcvaZv1MbMM7MCGgW4Rn/137J1MHQbwYPcwYGxT/IqehFd+UbYuj78w==}
 
   embla-carousel-react@8.6.0:
     resolution: {integrity: sha512-0/PjqU7geVmo6F734pmPqpyHqiM99olvyecY7zdweCw+6tKEXnrE90pBiBbMMU8s5tICemzpQ3hi5EpxzGW+JA==}
@@ -2767,6 +2791,9 @@ packages:
   msgpackr-extract@3.0.4:
     resolution: {integrity: sha512-4kmO/MdyUIkLIvTPr8VHLil4AtoKIoniWPIEk5+CDy0xnWC84azhSFmuJ7PxZdsYtiP5kEeQsORAVIeMgxT+Hw==}
     hasBin: true
+
+  msgpackr@1.12.1:
+    resolution: {integrity: sha512-4EUH9tQHnMmEgzW/MdAP0KIfa1T9AF+htl0ffe2n5vb2EKn9y2co8ccpgWko6S52Jy1PQZKwRnx5/KkYjtd9MQ==}
 
   msgpackr@2.0.2:
     resolution: {integrity: sha512-c5hYOXFbP79Slh6Dzd2wzk+jnV7mX1UxfMYtilnY1NmalXPqG8DGb5cYCMBrW4AsH3zekBBZd4QrKz9NhtvYLQ==}
@@ -3247,6 +3274,10 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
+  uuid@11.1.1:
+    resolution: {integrity: sha512-vIYxrBCC/N/K+Js3qSN88go7kIfNPssr/hHCesKCQNAjmgvYS2oqr69kIufEG+O4+PfezOH4EbIeHCfFov8ZgQ==}
+    hasBin: true
+
   uuid@14.0.0:
     resolution: {integrity: sha512-Qo+uWgilfSmAhXCMav1uYFynlQO7fMFiMVZsQqZRMIXp0O7rR7qjkj+cPvBHLgBqi960QCoo/PH2/6ZtVqKvrg==}
     hasBin: true
@@ -3447,23 +3478,31 @@ snapshots:
 
   '@drizzle-team/brocli@0.11.0': {}
 
-  '@effect/ai-openai@4.0.0-beta.78(effect@4.0.0-beta.79)':
+  '@effect/ai-openai@4.0.0-beta.78(effect@4.0.0-beta.83)':
     dependencies:
-      effect: 4.0.0-beta.79
+      effect: 4.0.0-beta.83
 
-  '@effect/platform-node-shared@4.0.0-beta.79(effect@4.0.0-beta.79)':
+  '@effect/experimental@0.60.0(@effect/platform@0.96.1(effect@4.0.0-beta.83))(effect@4.0.0-beta.83)(ioredis@5.11.1)':
+    dependencies:
+      '@effect/platform': 0.96.1(effect@4.0.0-beta.83)
+      effect: 4.0.0-beta.83
+      uuid: 11.1.1
+    optionalDependencies:
+      ioredis: 5.11.1
+
+  '@effect/platform-node-shared@4.0.0-beta.83(effect@4.0.0-beta.83)':
     dependencies:
       '@types/ws': 8.18.1
-      effect: 4.0.0-beta.79
+      effect: 4.0.0-beta.83
       ws: 8.21.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.0.0-beta.79(effect@4.0.0-beta.79)(ioredis@5.11.1)':
+  '@effect/platform-node@4.0.0-beta.83(effect@4.0.0-beta.83)(ioredis@5.11.1)':
     dependencies:
-      '@effect/platform-node-shared': 4.0.0-beta.79(effect@4.0.0-beta.79)
-      effect: 4.0.0-beta.79
+      '@effect/platform-node-shared': 4.0.0-beta.83(effect@4.0.0-beta.83)
+      effect: 4.0.0-beta.83
       ioredis: 5.11.1
       mime: 4.1.0
       undici: 8.4.0
@@ -3471,9 +3510,16 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@effect/sql-pg@4.0.0-beta.79(effect@4.0.0-beta.79)':
+  '@effect/platform@0.96.1(effect@4.0.0-beta.83)':
     dependencies:
-      effect: 4.0.0-beta.79
+      effect: 4.0.0-beta.83
+      find-my-way-ts: 0.1.6
+      msgpackr: 1.12.1
+      multipasta: 0.2.7
+
+  '@effect/sql-pg@4.0.0-beta.83(effect@4.0.0-beta.83)':
+    dependencies:
+      effect: 4.0.0-beta.83
       pg: 8.21.0
       pg-connection-string: 2.12.0
       pg-cursor: 2.20.0(pg@8.21.0)
@@ -3482,9 +3528,9 @@ snapshots:
     transitivePeerDependencies:
       - pg-native
 
-  '@effect/vitest@4.0.0-beta.79(effect@4.0.0-beta.79)(vitest@3.2.6(@types/debug@4.1.13)(@types/node@22.19.20)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.22.4)(yaml@2.9.0))':
+  '@effect/vitest@4.0.0-beta.83(effect@4.0.0-beta.83)(vitest@3.2.6(@types/debug@4.1.13)(@types/node@22.19.20)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.22.4)(yaml@2.9.0))':
     dependencies:
-      effect: 4.0.0-beta.79
+      effect: 4.0.0-beta.83
       vitest: 3.2.6(@types/debug@4.1.13)(@types/node@22.19.20)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.22.4)(yaml@2.9.0)
 
   '@emnapi/core@1.10.0':
@@ -5134,15 +5180,15 @@ snapshots:
       get-tsconfig: 4.14.0
       jiti: 2.7.0
 
-  drizzle-orm@1.0.0-rc.3(@effect/sql-pg@4.0.0-beta.79(effect@4.0.0-beta.79))(@types/pg@8.20.0)(effect@4.0.0-beta.79)(pg@8.21.0)(zod@4.4.3):
+  drizzle-orm@1.0.0-rc.3(@effect/sql-pg@4.0.0-beta.83(effect@4.0.0-beta.83))(@types/pg@8.20.0)(effect@4.0.0-beta.83)(pg@8.21.0)(zod@4.4.3):
     optionalDependencies:
-      '@effect/sql-pg': 4.0.0-beta.79(effect@4.0.0-beta.79)
+      '@effect/sql-pg': 4.0.0-beta.83(effect@4.0.0-beta.83)
       '@types/pg': 8.20.0
-      effect: 4.0.0-beta.79
+      effect: 4.0.0-beta.83
       pg: 8.21.0
       zod: 4.4.3
 
-  effect@4.0.0-beta.79:
+  effect@4.0.0-beta.83:
     dependencies:
       '@standard-schema/spec': 1.1.0
       fast-check: 4.8.0
@@ -5795,6 +5841,10 @@ snapshots:
       '@msgpackr-extract/msgpackr-extract-win32-x64': 3.0.4
     optional: true
 
+  msgpackr@1.12.1:
+    optionalDependencies:
+      msgpackr-extract: 3.0.4
+
   msgpackr@2.0.2:
     optionalDependencies:
       msgpackr-extract: 3.0.4
@@ -6369,6 +6419,8 @@ snapshots:
       react: 19.2.7
 
   util-deprecate@1.0.2: {}
+
+  uuid@11.1.1: {}
 
   uuid@14.0.0: {}
 

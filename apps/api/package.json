@@ -14,10 +14,12 @@
   },
   "dependencies": {
     "@effect/ai-openai": "4.0.0-beta.78",
+    "@effect/experimental": "0.60.0",
     "@effect/platform-node": "beta",
     "@effect/sql-pg": "beta",
     "drizzle-orm": "1.0.0-rc.3",
     "effect": "beta",
+    "ioredis": "^5.11.1",
     "pg": "^8.21.0"
   },
   "devDependencies": {

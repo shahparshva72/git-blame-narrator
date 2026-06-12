@@ -1,4 +1,4 @@
-import { and, eq, gt } from "drizzle-orm";
+import { and, eq, gt, lt } from "drizzle-orm";
 import { Context, Effect, Layer } from "effect";
 import { AppConfig } from "../../config/AppConfig";
 import { DrizzleLive, DrizzleService } from "../../db/DrizzleLive";
@@ -18,6 +18,8 @@ export class SessionService extends Context.Service<SessionService>()("SessionSe
     const { db } = yield* DrizzleService;
 
     const ttlMs = sessionTtlHours * 60 * 60 * 1000;
+
+    yield* db.delete(session).where(lt(session.expiresAt, new Date())).pipe(Effect.ignore);
 
     return {
       create: (input: { userId: string; ipAddress?: string; userAgent?: string }) =>
@@ -58,13 +60,18 @@ export class SessionService extends Context.Service<SessionService>()("SessionSe
             return undefined;
           }
 
-          yield* db.update(session).set({ updatedAt: now }).where(eq(session.id, row.sessionId));
+          const expiresAt = new Date(Date.now() + ttlMs);
+
+          yield* db
+            .update(session)
+            .set({ updatedAt: now, expiresAt })
+            .where(eq(session.id, row.sessionId));
 
           return {
             sessionId: row.sessionId,
             userId: row.userId,
             token: rawToken,
-            expiresAt: row.expiresAt,
+            expiresAt,
           } satisfies AuthSession;
         }),
 
@@ -74,6 +81,8 @@ export class SessionService extends Context.Service<SessionService>()("SessionSe
       deleteById: (sessionId: string) => db.delete(session).where(eq(session.id, sessionId)),
 
       deleteAllForUser: (userId: string) => db.delete(session).where(eq(session.userId, userId)),
+
+      deleteExpired: () => db.delete(session).where(lt(session.expiresAt, new Date())),
     };
   }),
 }) {}
