@@ -1,0 +1,149 @@
+apps/web/src/components/narrative/ExportMenu.tsx
+  s_d4779679d71a68::t_87887cb141c115 1-60
+apps/api/package.json
+  s_d4779679d71a68::t_4be99e5feae603 17,22
+apps/api/src/api/health/HealthApiLive.ts
+  s_d4779679d71a68::t_73f6384c591e1c 18-24,26
+  s_d4779679d71a68::t_a256f82de6cfd3 6-7
+apps/api/src/api/narrative/NarrativeApi.ts
+  s_d4779679d71a68::t_a042f44cc4b973 128
+  s_d4779679d71a68::t_6d03c6fcf432d3 145-151
+  s_d4779679d71a68::t_4a01b6e1297fd8 3-8
+  s_d4779679d71a68::t_462927598872f4 100-118
+  s_d4779679d71a68::t_6a50e5fa2f49b6 127
+apps/api/src/db/schema/auth.ts
+  s_d4779679d71a68::t_6f19351a9f62c9 34-37
+apps/api/src/errors/index.ts
+  s_d4779679d71a68::t_a5a48912412ff5 27-31
+apps/web/src/routes/NarrativePage.tsx
+  s_d4779679d71a68::t_6a38805929155b 96-105
+  s_d4779679d71a68::t_c43ad4f3c73508 16-17
+apps/api/src/api/jobs/JobApi.ts
+  s_d4779679d71a68::t_2dc9d4f1c74de4 1-22
+apps/api/src/services/Git/GitService.ts
+  s_d4779679d71a68::t_e086b670928231 183
+  s_d4779679d71a68::t_562571e2eaa2fd 84-115
+apps/api/drizzle/20260612180442_ancient_morbius/snapshot.json
+  s_d4779679d71a68::t_de51abc942af33 1-2197
+apps/api/src/services/Narrative/NarrativeService.ts
+  s_d4779679d71a68::t_5eff79be35bcb7 408-409,423,426,428-431,433-444,446-448,451-473,477-484
+  s_d4779679d71a68::t_8190c1f963e7ac 625-632,643-644
+  s_d4779679d71a68::t_3b420d5c0c034f 415-422,424-425,427,432,445,449-450,474-476,485-515
+  s_d4779679d71a68::t_1769dd14295dbf 645
+  s_d4779679d71a68::t_6e56e40a1a4aad 686-687,689
+  s_d4779679d71a68::t_d31833d7b735f3 175-176
+  s_d4779679d71a68::t_98b2067a02ffdc 616-624,633-642,646,669,673-684,694-696,699-700,703-704,707-711,715-742
+  s_d4779679d71a68::t_12bb88557ebbb6 12,18-19,22-29,32
+  s_d4779679d71a68::t_25a011be8d96f0 801-810
+apps/api/src/infra/RedisLive.ts
+  s_d4779679d71a68::t_51653e7922df6d 5-9,19-20,25-37,42-47,49-51,53,55-56
+  s_d4779679d71a68::t_9b67b67da7fab1 1,10,39-41,54,57,60
+  s_d4779679d71a68::t_b8fd3df446d499 2-4,11-18,21-24,38,48,52,58-59
+apps/api/src/services/JobQueue/JobQueueService.ts
+  s_d4779679d71a68::t_39540c9f609caa 1,3-9,13-14,16-102,104-111,145-153,156-158
+  s_d4779679d71a68::t_1d5f7e887beb43 103
+  s_d4779679d71a68::t_309d482177dfbc 10
+  s_d4779679d71a68::t_b23fc0dd9ad675 115-116,118-131,137-144
+  s_d4779679d71a68::t_d1c1245f893495 132-136
+  s_d4779679d71a68::t_995d3215a83bc3 117
+  s_d4779679d71a68::t_011b67552a3384 15
+  s_d4779679d71a68::t_398eabec2f3b5f 112-114
+apps/web/src/App.tsx
+  s_d4779679d71a68::t_57b96e75f7e81a 2,4
+  s_d4779679d71a68::t_f075e255f85098 20-33
+apps/api/src/api/narrative/NarrativeApiLive.ts
+  s_d4779679d71a68::t_751df5f28e3d31 21-25
+  s_d4779679d71a68::t_cf965ae0c50b89 138,140-147
+  s_d4779679d71a68::t_a46e3456e32227 29
+  s_d4779679d71a68::t_27d05fdb43b86f 250-256
+  s_d4779679d71a68::t_eb278e58e0aae5 277-282,284-297
+  s_d4779679d71a68::t_f566be36423a61 283
+  s_d4779679d71a68::t_029a3f9029190c 5,8-9
+  s_d4779679d71a68::t_7063349d42c353 193-227
+  s_d4779679d71a68::t_4e8d66617bf903 319
+  s_d4779679d71a68::t_4270e25a49a7cc 231,237-247
+apps/web/src/components/layout/ThemeToggle.tsx
+  s_d4779679d71a68::t_9ab6d038a0a6bc 1-19
+apps/api/src/config/AppConfig.ts
+  s_d4779679d71a68::t_23e8ee276fc602 19
+apps/api/src/api/auth/AuthApiLive.ts
+  s_d4779679d71a68::t_84e0a675ceda35 14,17
+  s_d4779679d71a68::t_bfdc97d2d87a94 48-66
+  s_d4779679d71a68::t_5773ac04cade93 126
+SECURITY.md
+  s_d4779679d71a68::t_9b68942b6c11f0 1-27
+apps/api/src/services/Cache/CacheService.ts
+  s_d4779679d71a68::t_0f44eec6be2cc0 2-12,15,17-107,110
+  s_d4779679d71a68::t_d51ad54f345bc1 16
+apps/api/src/api/health/HealthApi.ts
+  s_d4779679d71a68::t_a48b9ebe1d2141 13-17,25-26
+apps/api/src/db/schema/narrative.ts
+  s_d4779679d71a68::t_1ad5041369cfce 43-48
+apps/api/src/services/RateLimit/RateLimitService.ts
+  s_d4779679d71a68::t_95b97052c3f3cf 1-14,16-55
+  s_d4779679d71a68::t_d6e2b47cf02e7f 15
+apps/api/src/services/Session/SessionService.ts
+  s_d4779679d71a68::t_89ac04e105ecda 1
+  s_d4779679d71a68::t_4876557554d07d 84-85
+  s_d4779679d71a68::t_aa6774cf44a2f7 63-68,74
+  s_d4779679d71a68::t_970a06f824ac97 22-23
+apps/api/src/services/Narrative/exportMarkdown.ts
+  s_d4779679d71a68::t_8650ace3a2adb0 1-70
+apps/api/src/services/JobQueue/jobTypes.ts
+  s_d4779679d71a68::t_09cfca7886d215 1-39
+apps/api/drizzle/20260612180442_ancient_morbius/migration.sql
+  s_d4779679d71a68::t_de51abc942af33 1-2
+apps/web/src/components/ui/sonner.tsx
+  s_d4779679d71a68::t_04fddc6cd67d4c 14-15,19
+apps/web/src/components/narrative/ShareButton.tsx
+  s_d4779679d71a68::t_c6c4714b8d378a 1-47
+apps/api/src/AppLive.ts
+  s_d4779679d71a68::t_0243020e4e29c2 33
+  s_d4779679d71a68::t_d10a53b583c8cf 25-27
+  s_d4779679d71a68::t_a6d5e771195c18 20
+  s_d4779679d71a68::t_1f6764cb10f555 18
+  s_d4779679d71a68::t_a81d752fa946a5 43
+  s_d4779679d71a68::t_05bd2e97d8ed35 9
+apps/api/src/api/jobs/JobApiLive.ts
+  s_d4779679d71a68::t_b5455dda2a3b28 1-77
+apps/web/src/routes/LandingPage.tsx
+  s_d4779679d71a68::t_7383fde77c4570 120-121,123-126
+  s_d4779679d71a68::t_03c3315d518211 161,163
+  s_d4779679d71a68::t_4f761348257e8d 49-62,66
+  s_d4779679d71a68::t_afd6791dea3171 41-42
+  s_d4779679d71a68::t_98ed254eb38f17 15-20
+apps/api/src/services/Narrative/narrativeTypes.ts
+  s_d4779679d71a68::t_7998ef0b150660 65-68
+apps/api/src/api/Api.ts
+  s_d4779679d71a68::t_ed741a1c17922b 18-19
+  s_d4779679d71a68::t_c9e9c324fc0690 4
+pnpm-lock.yaml
+  s_d4779679d71a68::t_740c7db44b18df 25-28,31,34,37,40-43,50,226-240,243,245-246,249,252-253,255,257-258,260-265,2410-2411,2795-2797,3277-3280,3481-3485,3487-3491,3493,3496,3502,3504-3505,3513,3515-3522,3531,3533,5183,5185,5187,5191,5844-5847,6423
+apps/web/src/components/layout/AppHeader.tsx
+  s_d4779679d71a68::t_1e55d1c11874ba 4,16-19
+apps/web/tailwind.css
+  s_d4779679d71a68::t_4b0f0706732f15 18-19,25-38
+apps/web/src/lib/narrative.ts
+  s_d4779679d71a68::t_c8f350cb40b783 71-83,94-110,112-125,131,137-163,184-215
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "95bc30a383f5fa79653d9eccc6f8503699ffc2db",
+  "prompts": {},
+  "humans": {
+    "h_a9e13ec10ed6a5": {
+      "author": "Parshva <shahparshva72@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_d4779679d71a68": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "ed3e29ed-d768-4e28-b9bd-e51120818497",
+        "model": "default"
+      },
+      "human_author": "Parshva <shahparshva72@gmail.com>"
+    }
+  }
+}
