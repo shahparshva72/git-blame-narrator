@@ -1,0 +1,72 @@
+apps/web/src/components/ui/button.tsx
+  s_0966738fe548d8::t_deb3622053e4d4 8
+apps/web/src/components/narrative/TimelineSegment.tsx
+  s_0966738fe548d8::t_791917643fbedb 37-40,45,49,65,71,79
+apps/web/src/components/narrative/NarrativeHistoryPanel.tsx
+  s_0966738fe548d8::t_1b95011af1cf2a 18,20,22,34,36,38,62,66,69,72,94
+apps/web/src/components/ui/card.tsx
+  s_0966738fe548d8::t_3f08ecfd44695e 10
+apps/web/src/components/layout/AppLayout.tsx
+  s_0966738fe548d8::t_05651f3fa78871 14
+apps/web/src/routes/LandingPage.tsx
+  s_0966738fe548d8::t_6f86ed0ad1d5a1 2,82-89,93,148,156,170,173,194,201-203
+apps/web/src/routes/NarrativePage.tsx
+  s_0966738fe548d8::t_c27ac83e8652a5 76-77,87,93-98
+  s_0966738fe548d8::t_441e691514c167 44
+  s_0966738fe548d8::t_c99ea0c595fe6d 195,208
+  s_0966738fe548d8::t_1b08af9495c2b2 133-135,141,149,153-155,159-163,178
+apps/web/src/components/auth/UserMenu.tsx
+  s_0966738fe548d8::t_9a384c8efeb6f4 44
+apps/web/src/components/ui/input.tsx
+  s_0966738fe548d8::t_2c4cfae45e5ee3 11
+apps/web/src/components/narrative/CommitDiffView.tsx
+  s_0966738fe548d8::t_c939378004090c 16,19,36,38
+apps/web/src/components/layout/AppHeader.tsx
+  s_0966738fe548d8::t_07dbfd9c917648 8-11,14-19
+apps/web/src/components/narrative/AuthorInfluenceCard.tsx
+  s_0966738fe548d8::t_cbdacd0f48e754 13,17,19,27
+apps/web/tailwind.css
+  s_0966738fe548d8::t_84c9b1edf8bc64 105
+  s_0966738fe548d8::t_39b8d1e2b42bce 7-33,37-41,45-86,95,98-104,106-114,119-126,130-137,150-160
+apps/web/src/components/narrative/MarkdownContent.tsx
+  s_0966738fe548d8::t_daa67900f7441b 14-15,17,21-23
+apps/web/src/components/ui/progress.tsx
+  s_0966738fe548d8::t_d31e8df54051e9 16
+apps/web/src/lib/narrative-utils.ts
+  s_0966738fe548d8::t_1f126de2c46545 56-60
+apps/web/index.html
+  s_0966738fe548d8::t_34ba2772884780 8-13
+apps/web/src/components/ui/badge.tsx
+  s_0966738fe548d8::t_7696693c23e1a9 14
+apps/web/src/components/narrative/NarrativeStats.tsx
+  s_0966738fe548d8::t_8c97b26c53b00f 22
+apps/web/src/routes/SettingsPage.tsx
+  s_0966738fe548d8::t_bf891c8a7d65b6 53,56
+  s_0966738fe548d8::t_08808db85199f4 72-74
+  s_0966738fe548d8::t_c3dafb501a95ae 113
+  s_0966738fe548d8::t_e4670743098279 82
+apps/web/src/components/ui/tabs.tsx
+  s_0966738fe548d8::t_715f99b69c55e1 60-61
+  s_0966738fe548d8::t_637f98977c2a50 28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "81fd2d6a4787242f7682785b4573646bb46f99a2",
+  "prompts": {},
+  "humans": {
+    "h_a9e13ec10ed6a5": {
+      "author": "Parshva <shahparshva72@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_0966738fe548d8": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "79bfd4a7-485c-440a-8682-a749f81c56ff",
+        "model": "default"
+      },
+      "human_author": "Parshva <shahparshva72@gmail.com>"
+    }
+  }
+}
