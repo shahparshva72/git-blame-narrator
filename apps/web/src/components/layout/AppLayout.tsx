@@ -11,7 +11,7 @@ export function AppLayout({ children }: AppLayoutProps) {
     <div className="min-h-screen">
       <AuthErrorHandler />
       <AppHeader />
-      <main>{children}</main>
+      <main className="animate-fade-in">{children}</main>
     </div>
   )
 }

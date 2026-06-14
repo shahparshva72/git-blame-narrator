@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { GitBranch, Loader2, Lock } from "lucide-react"
+import { Loader2, Lock } from "lucide-react"
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import { toast } from "sonner"
@@ -79,21 +79,18 @@ export function LandingPage() {
   const isGenerating = generateMutation.isPending
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-10 lg:py-16">
-      <div className="mb-8 flex items-center gap-3">
-        <div className="rounded-lg bg-primary/10 p-3 text-primary">
-          <GitBranch className="size-6" />
-        </div>
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Git Blame Narrator</h1>
-          <p className="text-muted-foreground">
-            Turn git blame into a readable story of how a file evolved.
-          </p>
-        </div>
+    <div className="mx-auto max-w-6xl px-6 py-12 lg:py-20">
+      <div className="mb-12 max-w-2xl animate-fade-in-up">
+        <h1 className="font-serif text-4xl font-semibold tracking-tight text-foreground lg:text-5xl">
+          Every file has a story.
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed text-muted-foreground animate-fade-in-up animate-delay-100">
+          Turn git blame into a readable biography of how a file evolved.
+        </p>
       </div>
 
       <div className="grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]">
-        <Card>
+        <Card className="animate-fade-in-up animate-delay-200">
           <CardHeader>
             <CardTitle>Generate a narrative</CardTitle>
             <CardDescription>
@@ -148,6 +145,7 @@ export function LandingPage() {
                 <Input
                   id="file-path"
                   placeholder="src/App.tsx"
+                  className="font-mono"
                   value={filePath}
                   disabled={isGenerating}
                   onChange={(event) => setFilePath(event.target.value)}
@@ -155,7 +153,7 @@ export function LandingPage() {
               </div>
 
               {isGenerating ? (
-                <div className="space-y-3 rounded-lg border bg-muted/30 p-4">
+                <div className="space-y-3 rounded-xl border bg-muted/50 p-4">
                   <div className="flex items-center gap-2 text-sm font-medium">
                     <Loader2 className="size-4 animate-spin text-primary" />
                     {loadingLabel}
@@ -169,10 +167,10 @@ export function LandingPage() {
               ) : null}
 
               {showPrivatePrompt && !signedIn ? (
-                <Card className="border-dashed bg-muted/30">
+                <Card className="border-dashed border-accent/40 bg-accent/5">
                   <CardContent className="flex flex-col gap-4 pt-6 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-start gap-3">
-                      <div className="rounded-md bg-primary/10 p-2 text-primary">
+                      <div className="rounded-lg bg-accent/15 p-2 text-accent">
                         <Lock className="size-4" />
                       </div>
                       <div>
@@ -193,14 +191,16 @@ export function LandingPage() {
             </form>
 
             {!signedIn ? (
-              <div className="mt-6 flex items-center justify-center border-t pt-6">
+              <div className="mt-6 flex items-center justify-center border-t border-border/60 pt-6">
                 <GitHubSignInButton variant="outline" />
               </div>
             ) : null}
           </CardContent>
         </Card>
 
-        <NarrativeHistoryPanel signedIn={signedIn} />
+        <div className="animate-fade-in-up animate-delay-300">
+          <NarrativeHistoryPanel signedIn={signedIn} />
+        </div>
       </div>
     </div>
   )

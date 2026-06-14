@@ -41,7 +41,7 @@ export function UserMenu({ user }: UserMenuProps) {
           <span className="hidden max-w-32 truncate sm:inline">{user.displayName}</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
+      <DropdownMenuContent align="end" className="w-56 border-border/80">
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col gap-1">
             <span className="font-medium">{user.displayName}</span>

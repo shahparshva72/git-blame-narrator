@@ -15,11 +15,11 @@ export function NarrativeHistoryPanel({ signedIn }: NarrativeHistoryPanelProps) 
 
   if (!signedIn) {
     return (
-      <Card className="lg:sticky lg:top-6">
+      <Card className="lg:sticky lg:top-24">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
+          <CardTitle className="flex items-center gap-2 font-serif text-lg">
             <FileText className="size-5 text-primary" />
-            Your narratives
+            Recent stories
           </CardTitle>
           <CardDescription>Sign in to revisit stories you have generated.</CardDescription>
         </CardHeader>
@@ -31,11 +31,11 @@ export function NarrativeHistoryPanel({ signedIn }: NarrativeHistoryPanelProps) 
   }
 
   return (
-    <Card className="lg:sticky lg:top-6">
+    <Card className="lg:sticky lg:top-24">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg">
+        <CardTitle className="flex items-center gap-2 font-serif text-lg">
           <FileText className="size-5 text-primary" />
-          Your narratives
+          Recent stories
         </CardTitle>
         <CardDescription>
           {narratives?.length
@@ -59,17 +59,17 @@ export function NarrativeHistoryPanel({ signedIn }: NarrativeHistoryPanelProps) 
               <li key={item.id}>
                 <Link
                   to={`/narrative/${item.id}`}
-                  className="group block rounded-lg border bg-card p-3 transition-colors hover:border-primary/40 hover:bg-muted/40"
+                  className="group block rounded-xl border bg-card p-3 transition-colors hover:border-primary/30 hover:bg-muted/50"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium text-sm group-hover:text-primary">
+                      <p className="truncate font-mono text-sm font-medium group-hover:text-primary">
                         {item.filePath}
                       </p>
-                      <p className="truncate text-xs text-muted-foreground">{item.repo}</p>
+                      <p className="truncate font-serif text-xs text-muted-foreground">{item.repo}</p>
                     </div>
                     {item.isPrivate ? (
-                      <Badge variant="secondary" className="shrink-0 gap-1 text-[10px]">
+                      <Badge variant="outline" className="shrink-0 gap-1 text-[10px]">
                         <Lock className="size-3" />
                         Private
                       </Badge>
@@ -91,7 +91,7 @@ export function NarrativeHistoryPanel({ signedIn }: NarrativeHistoryPanelProps) 
             ))}
           </ul>
         ) : (
-          <div className="rounded-lg border border-dashed bg-muted/20 px-4 py-10 text-center">
+          <div className="rounded-xl border border-dashed border-border/80 bg-muted/30 px-4 py-10 text-center">
             <FileText className="mx-auto mb-3 size-8 text-muted-foreground/60" />
             <p className="text-sm font-medium">No narratives yet</p>
             <p className="mt-1 text-xs text-muted-foreground">

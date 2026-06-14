@@ -53,11 +53,11 @@ export function collectCommits(phases: NarrativePhase[]): NarrativeCommit[] {
 }
 
 const AUTHOR_COLORS = [
-  "hsl(264 70% 50%)",
-  "hsl(200 70% 45%)",
-  "hsl(150 55% 40%)",
-  "hsl(35 85% 50%)",
-  "hsl(340 65% 50%)",
+  "hsl(18 55% 50%)",
+  "hsl(35 45% 55%)",
+  "hsl(95 18% 48%)",
+  "hsl(30 25% 62%)",
+  "hsl(75 12% 55%)",
 ]
 
 export type AuthorChartRow = Record<string, string | number> & { period: string }

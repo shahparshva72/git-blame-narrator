@@ -50,10 +50,10 @@ export function SettingsPage() {
 
   if (isError || !isAuthenticated(data)) {
     return (
-      <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-lg flex-col justify-center px-6 py-16">
+      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-lg flex-col justify-center px-6 py-16">
         <Card>
           <CardHeader>
-            <CardTitle>Profile &amp; settings</CardTitle>
+            <CardTitle className="font-serif">Profile &amp; settings</CardTitle>
             <CardDescription>
               Sign in with GitHub to connect your account and access private repositories.
             </CardDescription>
@@ -69,9 +69,9 @@ export function SettingsPage() {
   const { user, scopes } = data
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 px-6 py-10">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Profile &amp; settings</h1>
+    <div className="mx-auto max-w-2xl space-y-6 px-6 py-10 lg:py-12">
+      <div className="animate-fade-in-up">
+        <h1 className="font-serif text-2xl font-semibold tracking-tight">Profile &amp; settings</h1>
         <p className="text-muted-foreground">
           Manage your GitHub connection and account preferences.
         </p>
@@ -79,7 +79,7 @@ export function SettingsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 font-serif">
             <Github className="size-5" />
             Connected account
           </CardTitle>
@@ -110,7 +110,7 @@ export function SettingsPage() {
             <div className="flex flex-wrap gap-2">
               {scopes.length > 0 ? (
                 scopes.map((scope) => (
-                  <Badge key={scope} variant="secondary">
+                  <Badge key={scope} variant="accent">
                     {scopeLabel(scope)}
                   </Badge>
                 ))

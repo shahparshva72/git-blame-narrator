@@ -41,7 +41,7 @@ export function NarrativePage() {
 
   if (isLoading) {
     return (
-      <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-3xl items-center justify-center px-6 py-16">
+      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-3xl items-center justify-center px-6 py-16">
         <div className="flex items-center gap-3 text-muted-foreground">
           <Loader2 className="size-5 animate-spin" />
           <span>Loading narrative…</span>
@@ -73,8 +73,8 @@ export function NarrativePage() {
   const maxImpactScore = data.keyShapers[0]?.impactScore ?? 0
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
-      <div className="mb-8 space-y-5">
+    <div className="mx-auto max-w-5xl px-6 py-10 lg:py-12">
+      <div className="mb-8 space-y-5 animate-fade-in-up">
         <Button asChild className="-ml-2 w-fit" size="sm" variant="ghost">
           <Link to="/">
             <ArrowLeft className="size-4" />
@@ -84,14 +84,18 @@ export function NarrativePage() {
 
         <div className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">{data.repo}</Badge>
+            <Badge variant="accent">{data.repo}</Badge>
             {data.isPrivate ? <Badge variant="outline">Private</Badge> : null}
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 className="font-mono text-3xl font-bold tracking-tight">{data.filePath}</h1>
-              <p className="mt-2 text-muted-foreground">A generated biography of this file&apos;s git history.</p>
+              <h1 className="font-mono text-3xl font-bold tracking-tight text-foreground lg:text-4xl">
+                {data.filePath}
+              </h1>
+              <p className="mt-2 text-muted-foreground">
+                A generated biography of this file&apos;s git history.
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <ExportMenu filePath={data.filePath} narrativeId={data.id} />
@@ -126,15 +130,15 @@ export function NarrativePage() {
         </TabsList>
 
         <TabsContent value="story" className="space-y-6">
-          <Card className="overflow-hidden border-primary/10 shadow-sm">
-            <CardHeader className="border-b bg-muted/20">
-              <CardTitle className="flex items-center gap-2 text-lg">
+          <Card className="overflow-hidden border-primary/15">
+            <CardHeader className="border-b border-border/60 bg-muted/30">
+              <CardTitle className="flex items-center gap-2 font-serif text-lg">
                 <BookOpen className="size-5 text-primary" />
                 Full story
               </CardTitle>
               <CardDescription>The synthesized narrative from commit history.</CardDescription>
             </CardHeader>
-            <CardContent className="pt-6">
+            <CardContent className="max-w-prose pt-6">
               <MarkdownContent content={data.fullStory} />
             </CardContent>
           </Card>
@@ -142,16 +146,21 @@ export function NarrativePage() {
           {data.turningPoints.length > 0 ? (
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg">
+                <CardTitle className="flex items-center gap-2 font-serif text-lg">
                   <Sparkles className="size-5 text-primary" />
                   Turning points
                 </CardTitle>
-                <CardDescription>Inflection moments that changed the file&apos;s direction.</CardDescription>
+                <CardDescription>
+                  Inflection moments that changed the file&apos;s direction.
+                </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-4 md:grid-cols-2">
                 {data.turningPoints.map((phase) => (
-                  <div key={phase.id} className="rounded-lg border bg-muted/20 p-4">
-                    <h3 className="mb-1 font-semibold">{phase.title}</h3>
+                  <div
+                    key={phase.id}
+                    className="rounded-xl border border-primary/15 bg-muted/30 p-4 transition-colors hover:border-primary/30"
+                  >
+                    <h3 className="mb-1 font-serif font-semibold">{phase.title}</h3>
                     <p className="mb-2 text-xs text-muted-foreground">
                       {formatNarrativeDate(phase.startDate)} – {formatNarrativeDate(phase.endDate)}
                     </p>
@@ -166,7 +175,7 @@ export function NarrativePage() {
         <TabsContent value="timeline">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
+              <CardTitle className="flex items-center gap-2 font-serif text-lg">
                 <GitCommitHorizontal className="size-5 text-primary" />
                 Interactive timeline
               </CardTitle>
@@ -183,7 +192,7 @@ export function NarrativePage() {
         <TabsContent value="authors" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
+              <CardTitle className="flex items-center gap-2 font-serif text-lg">
                 <Users className="size-5 text-primary" />
                 Activity over time
               </CardTitle>
@@ -196,7 +205,7 @@ export function NarrativePage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Key shapers</CardTitle>
+              <CardTitle className="font-serif">Key shapers</CardTitle>
               <CardDescription>Contributors ranked by overall impact on this file.</CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4 md:grid-cols-2">

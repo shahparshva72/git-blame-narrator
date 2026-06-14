@@ -13,10 +13,10 @@ function diffLineClass(line: string) {
     return "text-muted-foreground"
   }
   if (line.startsWith("+")) {
-    return "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+    return "bg-diff-add/10 text-diff-add"
   }
   if (line.startsWith("-")) {
-    return "bg-red-500/10 text-red-800 dark:text-red-300"
+    return "bg-diff-remove/10 text-diff-remove"
   }
   return "text-foreground/80"
 }
@@ -33,9 +33,9 @@ export function CommitDiffView({ diff, filePath }: CommitDiffViewProps) {
   const lines = diff.split("\n")
 
   return (
-    <div className="overflow-hidden rounded-md border bg-muted/20">
+    <div className="overflow-hidden rounded-lg border bg-muted/20">
       {filePath ? (
-        <div className="border-b bg-muted/40 px-3 py-1.5 font-mono text-xs text-muted-foreground">
+        <div className="border-b border-border/60 bg-muted/40 px-3 py-1.5 font-mono text-xs text-muted-foreground">
           {filePath}
         </div>
       ) : null}
